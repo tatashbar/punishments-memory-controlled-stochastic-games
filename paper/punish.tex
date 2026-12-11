@@ -1,0 +1,846 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={When Punishments Need Memory in Controlled Stochastic Games},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\renewcommand{\labelitemi}{$\bullet$}
+\hyphenation{sto-chas-tic}
+
+\newtheorem{mainthm}{Theorem}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\Cm}{\mathcal{C}^-}
+\newcommand{\Cp}{\mathcal{C}^+}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\st}[1]{\mathsf{#1}}
+
+\title{When Punishments Need Memory in Controlled Stochastic Games}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 11 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent
+We study the cap, the lowest payoff to which opponents can hold a deviating player, the tester, in a stochastic game with finitely many states, compact tester controls, finite opposing action sets and payoffs only at termination; play that never ends pays zero. The opponents commit to a policy whose current actions are independent given the public record; the tester responds. The cap is the unique vector in the closures of Everett's two cones for the one-step operator with product rows; for several opponents we prove this directly. A finite test removes states without an admissible opposing row and sets of states of one negative value where the tester can keep play alive at no cost. No such policy attains the cap at a removed state; if the executed tester control is public, one adaptive policy attains it at all remaining states. One stationary product policy attains the cap on a set if and only if, on some set containing it, some rows make the slack of every tester control at least a fixed multiple of its probability of leaving that set and let controls without slack progress at negative values; with finitely many controls this holds at all remaining states. In a four-state polynomial game the cap is attained adaptively, but not stationarily or with finite memory of product posteriors. Outside the information assumption, hidden labels lower a finite game's cap from $1$ to $1/3$. One stationary punishment can fail for two deviators whose individual caps are attained.
+\end{abstract}
+
+\noindent\textbf{Keywords:} stochastic games; recursive games; punishment; min-max value; independent randomization; stationary strategies; memory; exact attainment.
+
+\noindent\textbf{JEL codes:} C72, C73.
+
+\section{Introduction}\label{sec:intro}
+
+Equilibrium constructions in stochastic games use punishments: after a deviation, the other players hold the deviator to a low payoff. When the other players randomize independently, the lowest payoff they can enforce against one deviator need not be attained. Opponents may approach it by stopping with a probability that tends to zero; at probability zero the play that used to end lasts forever, and play that never ends pays something else. A punishment that works only as a limit cannot be written down as a single policy. This paper asks at which states the lowest enforceable payoff is attained, and what memory the punishing players need to attain it.
+
+\paragraph{The problem.} There is one deviator, the \emph{tester}, and $k\ge1$ opponents. The state space $S$ is finite; in each state the tester chooses a control from a compact metric space and each opponent an action from a finite set, simultaneously. The stage either ends the game with a payment to the tester or moves play to another state; there are no payments while play continues, and play that never ends pays the tester $0$ (Never), after normalization. The opponents commit to a policy. They may agree on it, but their current actions are independent given the public record (Assumption~\ref{ass:product}); the tester knows the policy, observes the public record and responds. The \emph{cap} $w_s$ at a state $s$ is the infimum over such opposing policies of the tester's best-response payoff from $s$, and the cap is \emph{attained} at $s$ by a policy if the tester's best response against it gives exactly $w_s$. The cap concerns the tester's payoff only. It is an ingredient of equilibrium constructions and not an equilibrium of the multiplayer game: we do not ask whether the opponents want to carry out a punishment.
+
+\paragraph{The cap.} Let $F_s(u)=\min_b\max_a L^a_s(b;u)$, where $b$ ranges over products of the opponents' marginals, $a$ over the tester's controls, and $L^a_s(b;u)$ is the expected terminal payment plus the expected continuation value $u$ of the next state. Theorem~\ref{thm:cap} shows that $w$ is the unique vector in the closures of the cone $\Cm$ of vectors $u$ with $F(u)\le u$, strictly where $u$ is negative, and the cone $\Cp$ of vectors with $F(u)\ge u$, strictly where $u$ is positive; it also shows that $F(w)=w$. The proof rests on two guarantees: stationary product policies guarantee every vector of $\Cm$, and against every lawful opposing policy the tester guarantees every vector of $\Cp$ (Lemmas~\ref{lem:upper} and~\ref{lem:lower}). This has the form of Everett's characterization of the value of a recursive game (\hyperlink{cite.everett1957}{Everett}, \hyperlink{cite.everett1957}{1957}), for an operator in which the opponents minimize over a set of product marginals, which is not convex. With one opponent the minimum and the maximum can be exchanged and the statement is the one recalled by \hyperlink{cite.ls2016}{Li and Sorin} (\hyperlink{cite.ls2016}{2016}) and \hyperlink{cite.hklmt2011}{Hansen et~al.} (\hyperlink{cite.hklmt2011}{2011}); for several opponents we prove that the two closures meet, by an induction on the number of states (Theorem~\ref{thm:closure}).
+
+\paragraph{Where the cap is attained.} A state can fail to admit an exact punishment for two reasons. Every row of the opponents may either leave the tester a control that gains against $w$, or leave it a control that is exactly as good and leads with positive probability to a state where the cap is not attained. Or the state may belong to a set of states with the same negative cap in which the tester can choose controls that lose nothing and keep play in the set forever; staying there forever pays $0$, more than the cap. The adaptive test of Section~\ref{sec:tests} removes states of both kinds, repeatedly. Theorem~\ref{thm:attain} shows that no lawful policy attains the cap at a removed state, and that if the executed tester control is public (Assumption~\ref{ass:record}), one adaptive policy attains it at every remaining state. With finitely many tester controls one stationary product policy attains it at every remaining state.
+
+\paragraph{Stationary and adaptive punishments.} With compact controls the two differ. A control can be strictly worse for the tester than $w$ (it has \emph{slack}) and still lead with small probability (its \emph{leakage}) to a state where the cap is not attained; the punishment there must then be close enough to the cap to be paid for by the slack. An adaptive policy can choose this closeness after observing the executed control. A stationary policy must use one closeness for all controls. Theorem~\ref{thm:attain} shows that one stationary product policy attains the cap on a set $I$ of states if and only if there are a set $X\supseteq I$, rows of the opponents on $X$ and a constant $c>0$ such that the slack of every control is at least $c$ times its probability of leaving $X$, and the states of each negative value in $X$ can be ordered so that, under these rows, every control without slack makes progress. In the four-state game of Section~\ref{sec:ex-compact} the slack is $x^2$ and the leakage is $x$ for the control $x\in[0,1]$: the cap is attained by an adaptive policy and by no stationary one. Corollary~\ref{cor:memory} shows that a finite memory does not help in the following sense: a policy with finitely many public modes and finitely many private registers, whose posterior over the registers is a product from every product prior, attains the cap at no more states than one stationary product policy.
+
+\paragraph{Information.} Assumption~\ref{ass:product} holds when the executed actions of the opponents are recorded publicly and each opponent acts on its own private randomness and the public record (Lemma~\ref{lem:tapes}). It can fail when executed labels are hidden. In the game of Section~\ref{sec:ex-hidden} a public state reveals only the difference of two hidden labels; the opponents, who started with independent randomness, each infer a common hidden value from their own label and the public state, and hold the tester to $1/3$, while with recorded labels the cap is $1$. This example lies outside Assumption~\ref{ass:product} by design. Finally, in the game of Section~\ref{sec:ex-shared} each of two possible deviators has an attained individual cap, all controls are public, and yet no single stationary policy punishes both: one of them gets at least $1/2$. An adaptive policy that reads which deviator probed punishes both.
+
+\paragraph{Relation to earlier work.} For two players, finitely many controls and payoffs of reachability type, the states at which the reaching player has an optimal strategy are characterized by a double fixed point, and one positional strategy is optimal at all of them (\hyperlink{cite.bbl2022}{Bordais et~al.}, \hyperlink{cite.bbl2022}{2022}; \hyperlink{cite.kmst2024}{Kiefer et~al.}, \hyperlink{cite.kmst2024}{2024}); our finite-control statement has the same structure, and its admissibility and peeling conditions correspond to their conditions that an optimal local strategy be neither risky nor without progress. \hyperlink{cite.kmst2024}{Kiefer et~al.} (\hyperlink{cite.kmst2024}{2024}) also show by an example that an optimal strategy may exist while no memoryless one does when the opponent has infinitely many actions, which is the phenomenon of our four-state game. What this paper adds is the treatment of terminal payoffs of both signs with the payoff of Never in between, of several independently randomizing opponents, and of compact tester controls with an exact slack-to-leakage criterion for stationary attainment, together with the examples. Section~\ref{sec:lit} gives the details, including the notes of E.~Gershuni on punishments in quitting games and the papers on secret correlation in repeated games.
+
+\paragraph{Limits.} The results concern one deviator at a time and rest on Assumption~\ref{ass:product}; the adaptive part of Theorem~\ref{thm:attain} also uses Assumption~\ref{ass:record}. The adaptive policy uses unbounded memory, and Corollary~\ref{cor:memory} covers only the finite architectures of Definition~\ref{def:fpi}. For semialgebraic data we show decidability (Proposition~\ref{prop:decide}) and give no algorithm and no running time. Section~\ref{sec:limits} lists all limits.
+
+\paragraph{Organization.} Section~\ref{sec:model} defines the model, the information assumption and the cap. Section~\ref{sec:cap} proves Theorem~\ref{thm:cap}. Section~\ref{sec:tests} defines the tests and proves Theorem~\ref{thm:attain}. Section~\ref{sec:memory} treats finite predictive memory. Section~\ref{sec:examples} gives the four examples, Section~\ref{sec:lit} discusses earlier work, Section~\ref{sec:code} describes the programs, and Section~\ref{sec:limits} lists what is not claimed.
+
+\section{The punishment problem}\label{sec:model}
+
+\paragraph{States, controls and payoffs.} There are a finite set $S$ of live states, one \emph{tester} and $k\ge1$ \emph{opponents}. In state $s$ the tester chooses a control $a$ from a nonempty compact metric space $A_s$, and opponent $j$ chooses an action $\beta_j$ from a nonempty finite set $B_{js}$; we write $B_s=\prod_{j=1}^kB_{js}$. The choices are simultaneous: the tester does not see the opponents' current actions before choosing. A stop action is represented as one more control, isolated if one wishes. Given the state $s$, the control $a$ and the action tuple $\beta$, the stage either \emph{terminates}, with a payment to the tester in $[-\Lambda,\Lambda]$, or play continues to a live state $t\in S$ and a public observation $o$ is made. Formally the outcome of the stage has a law $Q_s(a,\beta)$ on $[-\Lambda,\Lambda]\sqcup(S\times O)$, where $O$ is a standard Borel space of observations, and $a\mapsto Q_s(a,\beta)$ is a Borel kernel. We write $P_{st}(a,\beta)$ for the probability of continuing to $t$, $\theta_s(a,\beta)=1-\sum_tP_{st}(a,\beta)$ for the probability of termination and $r_s(a,\beta)$ for the expected payment on termination (the integral of the payment over the terminating part of $Q_s(a,\beta)$), so that $|r_s(a,\beta)|\le\Lambda\,\theta_s(a,\beta)$. We assume that $r_s(\cdot,\beta)$ and $P_{st}(\cdot,\beta)$ are continuous on $A_s$ for every $\beta$. If play never terminates the tester receives a fixed amount; we subtract it from all terminal payments, so that never-termination pays $0$, and enlarge $\Lambda$ accordingly. The tester's payoff $Y$ is the payment at termination, and $0$ on never-termination, which we call \emph{Never}. There are no payments while play is live. The opponents' payoffs play no role.
+
+\paragraph{Histories and policies.} A \emph{public decision history} is a finite sequence $h=(s_0,o_1,\dots,o_n)$ of an initial state and the observations made after each of $n$ stages that did not terminate; the observation $o_m$ records the live state $s_m$, and we write $s(h)=s_n$. The set $\cH$ of public decision histories is a standard Borel space. The tester has a private randomization $\xi_0,\xi_1,\dots$, independent and uniform on $[0,1]$ and independent of everything else. A \emph{tester policy} $\pi$ is a sequence of Borel maps, the stage-$n$ control being $a_n=\pi_n(h_n,\xi_0,\dots,\xi_n)\in A_{s(h_n)}$, where $h_n$ is the public decision history at stage $n$. An \emph{opposing policy} $\sigma$ describes how the opponents choose their actions, from whatever information they hold: the public record, private randomization, private observations. Together with a tester policy $\pi$ and an initial state $s$ it determines a probability $\Prob_{s,\sigma,\pi}$ on a space carrying the public histories, the tester's randomization, the opponents' actions $\beta_n$ and the outcomes, with expectation $\E_{s,\sigma,\pi}$. The kernels describe the game: conditionally on everything that has happened before the outcome of stage $n$, including all private information and the current actions, the outcome has law $Q_{s_n}(a_n,\beta_n)$.
+
+A \emph{public-row policy} is given by a Borel map $h\mapsto b(h)=(b_1(h),\dots,b_k(h))$ with $b_j(h)\in\Delta(B_{j\,s(h)})$: at every public decision history $h$ the opponents draw their actions independently, opponent $j$ from $b_j(h)$, with fresh randomization. It is a \emph{stationary product policy} if $b(h)$ depends only on $s(h)$. We write $\cB_s=\prod_{j=1}^k\Delta(B_{js})$ for the set of \emph{rows} at $s$; a row is a list of separate distributions, not a distribution over action tuples.
+
+\subsection{The information assumption}\label{sec:info}
+
+\begin{assumption}[Public product rows]\label{ass:product}
+An opposing policy $\sigma$ is \emph{lawful} if there is a Borel map $h\mapsto b(h)\in\cB_{s(h)}$ on $\cH$ such that, for every tester policy $\pi$, every initial state $s$ and every stage $n$, almost surely on the event that play is live at stage $n$,
+\[
+ \Prob_{s,\sigma,\pi}\bigl(\beta_n=\beta\bigm| h_n,\xi_0,\dots,\xi_n\bigr)=\prod_{j=1}^k b_j(h_n)(\beta_j)\qquad(\beta\in B_{s(h_n)}).
+\]
+The opponents are restricted to lawful policies.
+\end{assumption}
+
+The same map $b$ must serve every tester policy, and conditioning on the tester's own randomization must not change the row. The assumption concerns the \emph{distribution} of the current actions given what the tester knows; it does not disclose the current draws. Every public-row policy is lawful.
+
+\begin{assumption}[Recorded tester control]\label{ass:record}
+Every observation $o_{n+1}$ records the executed tester control $a_n$.
+\end{assumption}
+
+Assumption~\ref{ass:record} is used only in part~(b) of Theorem~\ref{thm:attain}.
+
+\paragraph{Continuation rules.} A \emph{continuation rule} $T$ is a sequence of Borel maps that gives the tester's control at the $m$-th stage after a starting public decision history $h$, as a function of $h$, of the observations made since $h$ and of fresh randomization $\zeta_0,\dots,\zeta_m$. For a public-row policy with rows $b$ and a starting history $h$, the rule $T$ and fresh draws from $b$ define, by the Ionescu-Tulcea theorem, the law of the play after $h$; we write $V_T(h)$ for the expected payoff. The payoff is the countable sum over stages of the expected payment made at that stage, with $0$ on Never; each term is a Borel function of $h$, so $V_T$ is a Borel function on $\cH$ with $|V_T|\le\Lambda$. A tester that follows $T$ from stage $n$ uses $\zeta_m=\xi_{n+m}$.
+
+\begin{lemma}[Reduction to public rows]\label{lem:reduction}
+Let $\sigma$ be lawful with rows $b$, and let $\hat\sigma$ be the public-row policy with the same rows. For every tester policy $\pi$ and initial state $s$, the joint law of the public histories, the tester's randomization and the payoff $Y$ is the same under $(\sigma,\pi)$ and under $(\hat\sigma,\pi)$. In particular $\E_{s,\sigma,\pi}Y=\E_{s,\hat\sigma,\pi}Y$, and if the tester follows a continuation rule $T$ from stage $n$, then $\E_{s,\sigma,\pi}[Y\mid h_n,\xi_0,\dots,\xi_{n-1}]=V_T(h_n)$ almost surely on the event that play is live at stage $n$.
+\end{lemma}
+
+\begin{proof}
+We show by induction on $n$ that the joint law of $(h_m,\xi_0,\dots,\xi_m)_{m\le n}$, restricted to the event that play is live at stage $n$, together with the law of the payments made at stages before $n$, is the same under both policies. This holds for $n=0$. Given $(h_n,\xi_0,\dots,\xi_n)$ on the live event, the control $a_n=\pi_n(h_n,\xi_0,\dots,\xi_n)$ is determined; by Assumption~\ref{ass:product} the conditional law of $\beta_n$ is $\bigotimes_jb_j(h_n)$, the same as under $\hat\sigma$; the conditional law of the outcome given $(h_n,\xi_0,\dots,\xi_n,\beta_n)$ is $Q_{s(h_n)}(a_n,\beta_n)$ under both policies, by the tower property and the kernel property; and $\xi_{n+1}$ is independent of all of this. Hence the joint law at stage $n+1$ is the same. The payoff is a function of the sequence of outcomes, which proves the first two claims. Under $\hat\sigma$ the process of public histories is a controlled Markov process whose transition from $h$ under control $a$ is the outcome law under $(a,b(h))$; the conditional expectation of $Y$ given $(h_n,\xi_0,\dots,\xi_{n-1})$ when the tester follows $T$ from stage $n$ is therefore $V_T(h_n)$, and by the first claim the same holds under $\sigma$.
+\end{proof}
+
+By Lemma~\ref{lem:reduction} we may, whenever a fixed lawful policy is studied, replace it by the public-row policy with the same rows.
+
+\paragraph{A sufficient condition.} The next lemma shows that Assumption~\ref{ass:product} holds when every executed opposing action is recorded and each opponent acts on its own private randomness and the public record.
+
+\begin{lemma}[Recorded labels]\label{lem:tapes}
+Suppose that opponent $j$ has a private random element $\omega_j$ (a tape) in a standard Borel space, with law $\nu_j$; that $\omega_1,\dots,\omega_k$ and the tester's randomization are independent; that opponent $j$'s action at stage $n$ is $\beta_{j,n}=f_{j,n}(\omega_j,h_n)$ for Borel maps $f_{j,n}$; and that every observation $o_{n+1}$ records the executed actions $\beta_n$. For a public decision history $h$ of length $n$ let $C_j(h)$ be the set of tapes $\omega_j$ with $f_{j,m}(\omega_j,h_m)=\beta_{j,m}$ for all $m<n$, where $h_m$ and $\beta_{j,m}$ are read from $h$. Then the policy is lawful, with $b_j(h)$ the law of $f_{j,n}(\omega_j,h)$ when $\omega_j$ has law $\nu_j$ conditioned on $C_j(h)$.
+\end{lemma}
+
+\begin{proof}
+We show by induction on $n$ that, on the event that play is live at stage $n$, the conditional law of $(\omega_1,\dots,\omega_k)$ given $(h_n,\xi_0,\dots,\xi_n)$ is $\nu^{h_n}=\bigotimes_j\nu_j(\cdot\mid C_j(h_n))$. For $n=0$ this is the independence of the tapes and the tester's randomization. Suppose it holds at $n$ and write $h=h_n$. The control $a_n$ is a function of $(h,\xi_0,\dots,\xi_n)$, the action tuple is $\beta_n=f_n(\omega,h)$, and given all of this the outcome has law $Q_{s(h)}(a_n,\beta_n)$, which does not involve $\omega$ except through $\beta_n$. For a Borel set $E$ of tape vectors, an action tuple $\beta$ and a Borel set $G$ of live outcomes whose observation records $\beta$,
+\[
+ \Prob\bigl(\omega\in E,\ \text{outcome}\in G\bigm| h,\xi_0,\dots,\xi_n\bigr)
+ =\nu^{h}\bigl(E\cap\{f_n(\cdot,h)=\beta\}\bigr)\,Q_{s(h)}(a_n,\beta)(G).
+\]
+Hence, given $(h,\xi_0,\dots,\xi_n)$ and a live outcome that records $\beta$, the tapes have law $\nu^h(\cdot\mid\{f_n(\cdot,h)=\beta\})$. Since $\{f_n(\cdot,h)=\beta\}=\prod_j\{\omega_j:f_{j,n}(\omega_j,h)=\beta_j\}$ is a product set and $\nu^h$ is a product measure, this law is $\bigotimes_j\nu_j(\cdot\mid C_j(h_{n+1}))$. The new randomization $\xi_{n+1}$ is independent of everything else, which completes the induction. Given $(h_n,\xi_0,\dots,\xi_n)$ the opponents' actions $f_{j,n}(\omega_j,h_n)$ are therefore independent with laws $b_j(h_n)$, which do not depend on the tester's randomization or policy. The maps $h\mapsto b_j(h)$ are Borel because $\{(\omega_j,h):\omega_j\in C_j(h),\ f_{j,n}(\omega_j,h)=\beta_j\}$ is a Borel set; on the null set of histories with $\nu_j(C_j(h))=0$ we define $b_j(h)$ arbitrarily.
+\end{proof}
+
+Lemma~\ref{lem:tapes} allows compact tester controls, whether or not they are recorded. The tester's own randomization enters only through its control, which does not involve the opponents' tapes.
+
+\begin{remark}[Where the assumption fails]\label{rem:fail}
+Assumption~\ref{ass:product} can fail in three ways. (i) Hidden opposing labels: if executed opposing actions are not recorded and a public transition depends jointly on the hidden actions of several opponents, the opponents' tapes can become correlated given the public record; Section~\ref{sec:ex-hidden} gives an example, which lies outside the assumption by design. (ii) Correlated private signals: if the opponents receive private signals that are correlated with each other, for example private observations of a common hidden variable, their actions given the public record need not be independent. (iii) Hidden tester controls: if the executed tester control is not recorded and the observation depends jointly on it and on a hidden opposing label, then the tester's knowledge of its own control changes its conditional law of the opponents' tapes, so that the law given the public record depends on the tester's policy and no single row map serves all tester policies. With recorded opposing labels, case (iii) does not arise, by Lemma~\ref{lem:tapes}.
+\end{remark}
+
+\subsection{The cap and the one-step operator}\label{sec:capdef}
+
+\begin{definition}[The cap]\label{def:cap}
+Under Assumption~\ref{ass:product}, the \emph{cap} at $s\in S$ is
+\[
+ w_s=\inf_{\sigma}\sup_\pi\E_{s,\sigma,\pi}Y,
+\]
+where $\sigma$ ranges over lawful opposing policies and $\pi$ over tester policies. A lawful policy $\sigma$ \emph{attains the cap} at $s$ if $\sup_\pi\E_{s,\sigma,\pi}Y=w_s$.
+\end{definition}
+
+The tester's supremum need not be attained; attainment concerns the opponents' policy. One policy is a rule on all public histories, including their initial state, so it may attain the cap at several states at once. By Lemma~\ref{lem:reduction} the infimum may be taken over public-row policies. Since $|Y|\le\Lambda$, $|w_s|\le\Lambda$. The cap is the tester's best-response payoff against a known opposing policy whose members randomize independently; it is not the value of a game in which the opponents may correlate their actions secretly.
+
+\paragraph{The operator.} For a row $b\in\cB_s$ and a control $a$ we average over independent draws:
+\[
+ r_s(a,b)=\sum_{\beta\in B_s}\Bigl(\prod_jb_j(\beta_j)\Bigr)r_s(a,\beta),\qquad
+ P_{st}(a,b)=\sum_{\beta\in B_s}\Bigl(\prod_jb_j(\beta_j)\Bigr)P_{st}(a,\beta),
+\]
+and similarly $\theta_s(a,b)$. For $u\in\R^S$ let
+\begin{equation}\label{eq:L}
+ L^a_s(b;u)=r_s(a,b)+\sum_{t\in S}P_{st}(a,b)\,u_t,\qquad F_s(u)=\min_{b\in\cB_s}\max_{a\in A_s}L^a_s(b;u).
+\end{equation}
+The order of $\min$ and $\max$ reflects the problem: the tester knows the current row before it chooses, and does not see the draw. Since $\cB_s$ is not convex when $k\ge2$, the order cannot be exchanged in general.
+
+\begin{lemma}[The operator]\label{lem:operator}
+(i) For every $u$, $L^a_s(b;u)$ is jointly continuous in $(a,b)\in A_s\times\cB_s$, the maximum over $a$ and the minimum over $b$ in \eqref{eq:L} are attained, and $|L^a_s(b;u)|\le\max(\Lambda,\|u\|_\infty)$. (ii) $F$ is monotone ($u\le u'$ implies $F(u)\le F(u')$) and satisfies $F(u+c\one)\le F(u)+c\one$ and $F(u-c\one)\ge F(u)-c\one$ for $c\ge0$; hence $\|F(u)-F(u')\|_\infty\le\|u-u'\|_\infty$. (iii) For every $u$ and $s$ there is a Borel map $g:\cB_s\to A_s$ with $L^{g(b)}_s(b;u)=\max_aL^a_s(b;u)$ for all $b$.
+\end{lemma}
+
+\begin{proof}
+(i) $r_s(a,b)$ and $P_{st}(a,b)$ are polynomials in $b$ whose coefficients are continuous in $a$, so they are jointly continuous; the maximum of a jointly continuous function over the compact set $A_s$ is continuous in $b$ (Berge's theorem), and $\cB_s$ is compact. The bound follows from $|r_s|\le\Lambda\theta_s$ and $\theta_s+\sum_tP_{st}=1$. (ii) $L$ is nondecreasing in $u$ because $P\ge0$, and $L^a_s(b;u+c\one)=L^a_s(b;u)+c\sum_tP_{st}(a,b)$, which lies between $L^a_s(b;u)$ and $L^a_s(b;u)+c$; these properties pass to $F$. For $u,u'$ with $\|u-u'\|_\infty=c$ we have $u\le u'+c\one$ and so $F(u)\le F(u')+c\one$, and symmetrically. (iii) The function $(a,b)\mapsto L^a_s(b;u)$ is continuous and $A_s$ is compact metric, so the measurable maximum theorem (\hyperlink{cite.ab2006}{Aliprantis and Border}, \hyperlink{cite.ab2006}{2006}, Chapter~18) gives a Borel selection of the maximizers.
+\end{proof}
+
+The same theorem gives Borel selections for the other correspondences used below (maximizers of a continuous function over the set of maximizers of another, for instance), and we use it without further mention.
+
+\section{The cap and Everett's cones}\label{sec:cap}
+
+\begin{definition}[Cones]\label{def:cones}
+For a map $G:\R^S\to\R^S$ let
+\begin{align*}
+ \Cm(G)&=\{u\in\R^S:\ G(u)\le u,\ \text{and } G_s(u)<u_s \text{ whenever } u_s<0\},\\
+ \Cp(G)&=\{u\in\R^S:\ G(u)\ge u,\ \text{and } G_s(u)>u_s \text{ whenever } u_s>0\}.
+\end{align*}
+We write $\Cm=\Cm(F)$ and $\Cp=\Cp(F)$, and $\cl$ for the closure.
+\end{definition}
+
+\begin{lemma}[Comparison]\label{lem:compare}
+Let $G$ be monotone with $G(u+c\one)\le G(u)+c\one$ for all $u$ and $c\ge0$. If $u\in\Cm(G)$ and $u'\in\Cp(G)$, then $u'\le u$. Hence $\cl\Cm(G)\cap\cl\Cp(G)$ has at most one point, and a point $v$ in it satisfies $u'\le v\le u$ for all $u\in\Cm(G)$ and $u'\in\Cp(G)$.
+\end{lemma}
+
+\begin{proof}
+Suppose $c=\max_s(u'_s-u_s)>0$, attained at $s$. Then $u'\le u+c\one$, so $u'_s\le G_s(u')\le G_s(u+c\one)\le G_s(u)+c\le u_s+c=u'_s$, and all these are equalities. From $G_s(u')=u'_s$ and $u'\in\Cp(G)$ we get $u'_s\le0$; from $G_s(u)=u_s$ and $u\in\Cm(G)$ we get $u_s\ge0$. But $u'_s=u_s+c>0$, a contradiction. The other claims follow by passing to limits.
+\end{proof}
+
+\begin{lemma}[Upper guarantee]\label{lem:upper}
+Let $u\in\Cm$ and, for each $s$, let $b^u_s$ minimize $\max_aL^a_s(b;u)$ over $b\in\cB_s$. Let $\pi$ be any tester policy. Let $\cF_n$ be generated by the initial state, the outcomes of the stages before $n$ (the public observations and, if play has terminated, the payment made) and $\xi_0,\dots,\xi_n$. Let $\nu$ be a stopping time of $(\cF_n)$, and let $\sigma$ be any opposing policy that, at every stage $m\ge\nu$ at which play is live, draws fresh from the row $b^u_{s_m}$: given $\cF_m$ and everything that happened before stage $m$, the tuple $\beta_m$ has law $\bigotimes_jb^u_{s_m,j}$. Then $\E[Y\mid\cF_\nu]\le u_{s_\nu}$ almost surely on the event that $\nu<\infty$ and play is live at stage $\nu$. In particular the stationary product policy $\sigma_u$ with rows $b^u$ satisfies $\sup_\pi\E_{s,\sigma_u,\pi}Y\le u_s$ for every $s$, and $u\ge w$ whenever the cap is defined.
+\end{lemma}
+
+The lemma uses no information assumption: the rows $b^u$ are fixed in advance.
+
+\begin{proof}
+On the event in question define, for $m\ge\nu$, $Z_m=u_{s_m}$ if play is live at stage $m$, and $Z_m$ equal to the payment made if play terminated at a stage in $[\nu,m)$. At a live stage $m\ge\nu$, given $\cF_m$ the control $a_m$ is known, the opponents' tuple is a fresh draw from $b^u_{s_m}$ and the outcome has law $Q_{s_m}(a_m,\beta_m)$; hence
+\[
+ \E[Z_{m+1}\mid\cF_m]=L^{a_m}_{s_m}(b^u_{s_m};u)\le\max_aL^a_{s_m}(b^u_{s_m};u)=F_{s_m}(u)\le u_{s_m}=Z_m .
+\]
+So $(Z_m)_{m\ge\nu}$ is a supermartingale, bounded by $\max(\Lambda,\|u\|_\infty)$. Let $\kappa=\min\{u_s-F_s(u):u_s<0\}$, which is positive (put $\kappa=1$ if $u\ge0$). At a live stage at a state with $u_s<0$ the expected decrease is at least $\kappa$; if $N_n$ is the number of such stages in $[\nu,\nu+n)$, then $\kappa\,\E[N_n\mid\cF_\nu]\le Z_\nu-\E[Z_{\nu+n}\mid\cF_\nu]\le2\max(\Lambda,\|u\|_\infty)$, so such stages are finitely many almost surely. The supermartingale converges almost surely to some $Z_\infty$. On termination $Z_\infty=Y$. On Never, play is eventually at states with $u_s\ge0$, so $Z_\infty\ge0=Y$. By bounded convergence $\E[Y\mid\cF_\nu]\le\E[Z_\infty\mid\cF_\nu]=\lim_n\E[Z_{\nu+n}\mid\cF_\nu]\le Z_\nu$. The policy $\sigma_u$ is lawful, so $w_s\le\sup_\pi\E_{s,\sigma_u,\pi}Y\le u_s$.
+\end{proof}
+
+\begin{lemma}[Lower guarantee]\label{lem:lower}
+Assume Assumption~\ref{ass:product}. Let $u\in\Cp$, let $\sigma$ be lawful with rows $b$, and for each $s$ let $g_s$ be a Borel selection of maximizers of $L^a_s(\cdot\,;u)$ (Lemma~\ref{lem:operator}(iii)). Let $R_u$ be the continuation rule that plays $g_{s(h)}(b(h))$ at every public decision history $h$. Then $V_{R_u}(h)\ge u_{s(h)}$ for every $h\in\cH$, where $V$ is computed with the rows of $\sigma$. In particular $\sup_\pi\E_{s,\sigma,\pi}Y\ge u_s$ for every $s$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:reduction} we may compute with fresh draws from $b$. Start at $h$ and let $Z_m$ be $u$ at the current state while play is live and the payment received after termination. At a live stage the control is $g_s(b(h_m))$, so $\E[Z_{m+1}\mid\cF_m]=\max_aL^a_s(b(h_m);u)\ge F_s(u)\ge u_s$, with $s=s(h_m)$; and at states with $u_s>0$ the increase is at least $\kappa'=\min\{F_s(u)-u_s:u_s>0\}>0$. The bounded submartingale converges, states with $u_s>0$ are visited finitely often almost surely, so on Never the limit is at most $0=Y$, and on termination it equals $Y$. By bounded convergence $V_{R_u}(h)=\E Y\ge u_{s(h)}$.
+\end{proof}
+
+\begin{theorem}[Common closure]\label{thm:closure}
+For every game of Section~\ref{sec:model}, with any number $k$ of opponents, $\cl\Cm\cap\cl\Cp$ is not empty.
+\end{theorem}
+
+The theorem is a statement about the operator $F$ and needs no information assumption. For $k=1$ it is Everett's theorem (Remark~\ref{rem:oneopp}). Its proof, in Section~\ref{sec:closureproof}, follows the induction on the number of states that \hyperlink{cite.hklmt2011}{Hansen et~al.} (\hyperlink{cite.hklmt2011}{2011}, full version, Lemmas~8 and~9) describe for Everett's proof: one state is turned into a terminal payment $y$, and $y$ is chosen as the fixed point of minimal absolute value of the resulting one-dimensional map.
+
+\begin{mainthm}[The cap]\label{thm:cap}
+Under Assumption~\ref{ass:product}:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt,topsep=3pt]
+\item $\cl\Cm\cap\cl\Cp=\{w\}$, and $F(w)=w$;
+\item for every $m\ge1$ there is $u^m\in\Cm$ with $w\le u^m\le w+\frac1m\one$; the stationary product policy $\sigma_{u^m}$ of Lemma~\ref{lem:upper} guarantees at most $u^m_s$ from every state $s$, also from every later stage, as in Lemma~\ref{lem:upper};
+\item for every lawful $\sigma$ and every $m\ge1$ there is a continuation rule $R_m$, of the form of Lemma~\ref{lem:lower}, with $V_{R_m}(h)\ge w_{s(h)}-\frac1m$ for every $h\in\cH$.
+\end{enumerate}
+\end{mainthm}
+
+\begin{proof}
+Let $v\in\cl\Cm\cap\cl\Cp$ (Theorem~\ref{thm:closure}). For $\varepsilon>0$ there is $u\in\Cm$ with $\|u-v\|_\infty\le\varepsilon$; by Lemma~\ref{lem:upper}, $w\le u\le v+\varepsilon\one$. There is $u'\in\Cp$ with $u'\ge v-\varepsilon\one$; by Lemma~\ref{lem:lower} the tester obtains at least $u'_s$ against every lawful policy, so $w\ge v-\varepsilon\one$. Hence $v=w$, and by Lemma~\ref{lem:compare} and Lemma~\ref{lem:operator}(ii) the intersection is $\{w\}$. $F$ is continuous, $F(u)\le u$ on $\Cm$ and $F(u)\ge u$ on $\Cp$, so $F(w)\le w$ and $F(w)\ge w$. Part (ii): take $u^m\in\Cm$ with $\|u^m-w\|_\infty\le\frac1m$; then $u^m\ge w$ by Lemma~\ref{lem:upper}. Part (iii): take $u'\in\Cp$ with $\|u'-w\|_\infty\le\frac1m$ and $R_m=R_{u'}$.
+\end{proof}
+
+Since $F(w)=w$, every row $b\in\cB_s$ satisfies $\max_aL^a_s(b;w)\ge w_s$, and some row satisfies it with equality.
+
+\begin{remark}[One opponent]\label{rem:oneopp}
+For $k=1$ the set $\cB_s=\Delta(B_{1s})$ is convex and $L^a_s(b;u)$ is affine in $b$ and continuous in $a$, so by the minimax theorem $F_s(u)$ is the value of the one-shot zero-sum game in which the tester mixes over $A_s$ and the opponent over $B_{1s}$. The operator is then the one of a two-player zero-sum recursive game with compact action sets (termination with probability $\theta_s(a,\beta)$ and expected payment $r_s(a,\beta)$ is replaced by moves to two absorbing states with payoffs $\pm\Lambda$ and probabilities $(\theta_s(a,\beta)\pm r_s(a,\beta)/\Lambda)/2$, which are continuous in $a$), and Theorem~\ref{thm:cap}(i) is the characterization of \hyperlink{cite.everett1957}{Everett} (\hyperlink{cite.everett1957}{1957}) in the form stated by \hyperlink{cite.ls2016}{Li and Sorin} (\hyperlink{cite.ls2016}{2016}, Theorem~1.3), who assume compact metric action sets and separately continuous data, and by \hyperlink{cite.hklmt2011}{Hansen et~al.} (\hyperlink{cite.hklmt2011}{2011}, full version, Theorem~5) for finitely many actions. For $k\ge2$ the minimum in \eqref{eq:L} runs over a set that is not convex, the order of minimum and maximum matters, and these statements do not apply directly; Theorem~\ref{thm:closure} supplies what is needed.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:closure}}\label{sec:closureproof}
+
+We argue by induction on $|S|$; the class of games of Section~\ref{sec:model} is closed under the reduction below. If $S$ is empty there is nothing to prove. Let $|S|\ge1$, fix a state $N\in S$ and put $S'=S\setminus\{N\}$, which may be empty.
+
+\paragraph{Reduced games.} For $y\in\R$ the \emph{reduced game} $\Gamma^y$ has live states $S'$, the same controls, actions and observations, and every transition into $N$ becomes termination with payment $y$. Its data are $r^y_s(a,\beta)=r_s(a,\beta)+P_{sN}(a,\beta)\,y$ and $P_{st}$ for $s,t\in S'$, with payment bound $\Lambda_y=\max(\Lambda,|y|)$, and its operator is $F^y(u')=\bigl(F_s(u',y)\bigr)_{s\in S'}$ for $u'\in\R^{S'}$, where $(u',y)\in\R^S$ has coordinate $y$ at $N$. By the induction hypothesis and Lemma~\ref{lem:compare}, $\cl\Cm(F^y)\cap\cl\Cp(F^y)$ consists of one point, which we call $V(y)\in\R^{S'}$. By Lemma~\ref{lem:compare}, $V(y)\le u$ for every $u\in\Cm(F^y)$ and $V(y)\ge u'$ for every $u'\in\Cp(F^y)$; by continuity $F^y(V(y))=V(y)$; and since $\Lambda_y\one\in\Cm(F^y)$ and $-\Lambda_y\one\in\Cp(F^y)$ by Lemma~\ref{lem:operator}(i), $\|V(y)\|_\infty\le\Lambda_y$. We write $x(y)=(V(y),y)\in\R^S$; thus $F_s(x(y))=V(y)_s$ for $s\in S'$.
+
+\begin{lemma}\label{lem:Vmono}
+For $y\le y'$, $V(y)\le V(y')\le V(y)+(y'-y)\one$. In particular $V$ is continuous.
+\end{lemma}
+
+\begin{proof}
+$F_s(u',y)$ is nondecreasing in $y$, so $F^y\le F^{y'}$ and $\Cm(F^{y'})\subseteq\Cm(F^y)$; hence $V(y)\le u$ for every $u\in\Cm(F^{y'})$, and letting $u$ tend to $V(y')$ gives $V(y)\le V(y')$. Let $\delta=y'-y$ and $u\in\Cm(F^y)$. By Lemma~\ref{lem:operator}(ii) applied to $(u,y)+\delta\one$, $F^{y'}(u+\delta\one)\le F^y(u)+\delta\one\le u+\delta\one$, with strict inequality at every coordinate with $u_s+\delta<0$, since there $u_s<0$ and $F^y_s(u)<u_s$. So $u+\delta\one\in\Cm(F^{y'})$ and $V(y')\le u+\delta\one$; letting $u$ tend to $V(y)$ gives the second inequality.
+\end{proof}
+
+\begin{lemma}[Increments]\label{lem:increment}
+Let $\delta>0$ and $j\in S'$. (a) If $y\ge0$ and $V(y)_j<0$, then $V(y+\delta)_j<V(y)_j+\delta$. (b) If $y\le0$ and $V(y)_j>0$, then $V(y-\delta)_j>V(y)_j-\delta$.
+\end{lemma}
+
+\begin{proof}
+(a) Suppose $V(y+\delta)_j\ge V(y)_j+\delta$, and let $\varepsilon\in(0,\delta/2)$. Take $u\in\Cm(F^y)$ with $\|u-V(y)\|_\infty\le\varepsilon$, and let $\sigma$ be the stationary product policy of Lemma~\ref{lem:upper} for $u$ in $\Gamma^y$. Take $u^+\in\Cp(F^{y+\delta})$ with $\|u^+-V(y+\delta)\|_\infty\le\varepsilon$, and let $\pi$ be the tester policy of Lemma~\ref{lem:lower} for $u^+$ against $\sigma$ in $\Gamma^{y+\delta}$, where $\sigma$ is lawful because it is a stationary product policy; $\pi$ is a policy in $\Gamma^y$ as well, since both games have the same public histories before termination. Play both games from $j$ with $(\sigma,\pi)$ on one probability space. They differ only in the payment received on entering $N$, so $Y^{y+\delta}=Y^y+\delta\one_E$, where $E$ is the event that play enters $N$. By the two lemmas,
+\[
+ \delta\,\Prob(E)=\E Y^{y+\delta}-\E Y^y\ge\bigl(V(y+\delta)_j-\varepsilon\bigr)-\bigl(V(y)_j+\varepsilon\bigr)\ge\delta-2\varepsilon,
+\]
+so $\Prob(E)\ge1-2\varepsilon/\delta$. Off $E$ the payoff is a terminal payment of the original game or $0$, hence at least $-\Lambda$; on $E$ it is $y\ge0$. So
+\[
+ V(y)_j+\varepsilon\ge\E Y^y\ge y\,\Prob(E)-\Lambda\bigl(1-\Prob(E)\bigr)\ge y\Bigl(1-\frac{2\varepsilon}\delta\Bigr)-\frac{2\Lambda\varepsilon}\delta .
+\]
+Letting $\varepsilon\to0$ gives $V(y)_j\ge y\ge0$, a contradiction.
+
+(b) Suppose $V(y-\delta)_j\le V(y)_j-\delta$. Take $u\in\Cm(F^{y-\delta})$ within $\varepsilon$ of $V(y-\delta)$ with its stationary policy $\sigma$ in $\Gamma^{y-\delta}$, and $u^+\in\Cp(F^y)$ within $\varepsilon$ of $V(y)$ with the tester policy $\pi$ of Lemma~\ref{lem:lower} against $\sigma$ in $\Gamma^y$. Now $\delta\,\Prob(E)=\E Y^y-\E Y^{y-\delta}\ge\delta-2\varepsilon$, and since $y\le0$,
+\[
+ V(y)_j-\varepsilon\le\E Y^y\le y\,\Prob(E)+\Lambda\bigl(1-\Prob(E)\bigr)\le y\Bigl(1-\frac{2\varepsilon}\delta\Bigr)+\frac{2\Lambda\varepsilon}\delta .
+\]
+Letting $\varepsilon\to0$ gives $V(y)_j\le y\le0$, a contradiction.
+\end{proof}
+
+\paragraph{The one-dimensional map.} Let $\varphi(y)=F_N(x(y))$ and $\psi(y)=\varphi(y)-y$. By Lemma~\ref{lem:Vmono} and Lemma~\ref{lem:operator}(ii), $\varphi$ is nondecreasing and $\varphi(y')\le F_N(x(y)+(y'-y)\one)\le\varphi(y)+(y'-y)$ for $y\le y'$; so $\psi$ is continuous and nonincreasing. Since $\|x(y)\|_\infty\le\Lambda$ for $|y|\le\Lambda$, Lemma~\ref{lem:operator}(i) gives $\psi(\Lambda)\le0\le\psi(-\Lambda)$. The zero set of $\psi$ is therefore a nonempty closed interval with endpoints $\alpha_0\in[-\infty,\Lambda]$ and $\beta_0\in[-\Lambda,+\infty]$ (it may be unbounded, for instance if play at $N$ never leaves $N$), with $\psi>0$ on $(-\infty,\alpha_0)$ and $\psi<0$ on $(\beta_0,\infty)$. Let $y_0$ be its point of smallest absolute value: $y_0=\alpha_0$ if $\alpha_0>0$, $y_0=\beta_0$ if $\beta_0<0$, and $y_0=0$ otherwise; in each case $|y_0|\le\Lambda$. In each case $\varphi(y_0)=y_0$, so $F(x(y_0))=x(y_0)$. We show that $x(y_0)\in\cl\Cm\cap\cl\Cp$.
+
+\begin{lemma}\label{lem:sides}
+(a) If $y_0\ge0$ then $x(y_0)\in\cl\Cm$. (b) If $y_0\le0$ then $x(y_0)\in\cl\Cp$. (c) If $y_0=\alpha_0>0$ then $x(y_0)\in\cl\Cp$. (d) If $y_0=\beta_0<0$ then $x(y_0)\in\cl\Cm$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $\delta>0$. By Lemma~\ref{lem:increment}(a) the number $\eta=\min\{V(y_0)_j+\delta-V(y_0+\delta)_j:\ j\in S',\ V(y_0)_j<0\}$ is positive (put $\eta=1$ if the set is empty). Take $u''\in\Cm(F^{y_0+\delta})$ with $\|u''-V(y_0+\delta)\|_\infty<\eta$, and put
+\[
+ u'=\min\bigl(u'',\,V(y_0)+\delta\one\bigr),\qquad u=(u',\,y_0+\delta)\in\R^S .
+\]
+Then $u\le x(y_0)+\delta\one$. We check $u\in\Cm$. At $N$: $u_N=y_0+\delta>0$, and $F_N(u)\le F_N(x(y_0)+\delta\one)\le\varphi(y_0)+\delta=u_N$. At $j\in S'$ with $u'_j=u''_j$: $F_j(u)=F^{y_0+\delta}_j(u')\le F^{y_0+\delta}_j(u'')\le u''_j=u'_j$, strictly if $u'_j<0$. At $j\in S'$ with $u'_j=V(y_0)_j+\delta<u''_j$: if $V(y_0)_j<0$ we would have $u''_j<V(y_0+\delta)_j+\eta\le V(y_0)_j+\delta$, so $V(y_0)_j\ge0$ and $u'_j>0$; and $F_j(u)\le F_j(x(y_0)+\delta\one)\le F_j(x(y_0))+\delta=u'_j$. Hence $u\in\Cm$. Since $u''\ge V(y_0+\delta)\ge V(y_0)$, we have $x(y_0)\le u\le x(y_0)+\delta\one$, and $\delta$ was arbitrary.
+
+(b) Symmetrically, let $\delta>0$, let $\eta=\min\{V(y_0-\delta)_j-V(y_0)_j+\delta:\ V(y_0)_j>0\}>0$ by Lemma~\ref{lem:increment}(b), take $u''\in\Cp(F^{y_0-\delta})$ with $\|u''-V(y_0-\delta)\|_\infty<\eta$, and put $u'=\max(u'',V(y_0)-\delta\one)$ and $u=(u',y_0-\delta)$. At $N$: $u_N<0$ and $F_N(u)\ge F_N(x(y_0)-\delta\one)\ge\varphi(y_0)-\delta=u_N$. At unclipped coordinates $F_j(u)\ge F^{y_0-\delta}_j(u'')\ge u''_j=u'_j$, strictly if $u'_j>0$. At clipped coordinates $V(y_0)_j\le0$, so $u'_j<0$, and $F_j(u)\ge F_j(x(y_0))-\delta=u'_j$. Hence $u\in\Cp$ and $x(y_0)-\delta\one\le u\le x(y_0)$.
+
+(c) For $y\in(0,\alpha_0)$ we have $\psi(y)>0$. Take $u'\in\Cp(F^y)$ with $\|u'-V(y)\|_\infty<\psi(y)$ and put $u=(u',y)$. The coordinates in $S'$ satisfy the conditions of $\Cp$ because $u'\in\Cp(F^y)$; at $N$, $F_N(u)\ge\varphi(y)-\|u'-V(y)\|_\infty>\varphi(y)-\psi(y)=y=u_N$, strictly, as required since $u_N>0$. So $u\in\Cp$, and $\|u-x(\alpha_0)\|_\infty\le\psi(y)+2(\alpha_0-y)$ by Lemma~\ref{lem:Vmono}, which tends to $0$ as $y\uparrow\alpha_0$.
+
+(d) For $y\in(\beta_0,0)$ we have $\psi(y)<0$. Take $u'\in\Cm(F^y)$ with $\|u'-V(y)\|_\infty<-\psi(y)$ and $u=(u',y)$. At $N$, $F_N(u)\le\varphi(y)+\|u'-V(y)\|_\infty<y=u_N$, strictly, as required since $u_N<0$. So $u\in\Cm$, and $u\to x(\beta_0)$ as $y\downarrow\beta_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:closure}]
+If $y_0=0$, parts (a) and (b) of Lemma~\ref{lem:sides} apply; if $y_0=\alpha_0>0$, parts (a) and (c); if $y_0=\beta_0<0$, parts (b) and (d). In each case $x(y_0)\in\cl\Cm\cap\cl\Cp$.
+\end{proof}
+
+\section{Which states admit an exact punishment}\label{sec:tests}
+
+Throughout this section Assumption~\ref{ass:product} holds and $w$ is the cap; by Theorem~\ref{thm:cap}, $F(w)=w$.
+
+\subsection{The tests}\label{sec:testdefs}
+
+\begin{definition}[Slack, leakage, admissible rows]\label{def:adm}
+For $X\subseteq S$, $s\in X$, $b\in\cB_s$ and $a\in A_s$ let
+\[
+ \Delta_s(a,b)=w_s-L^a_s(b;w),\qquad \ell^X_s(a,b)=\sum_{t\notin X}P_{st}(a,b).
+\]
+The control $a$ is \emph{tight} for $b$ if $\Delta_s(a,b)=0$ and \emph{strict} if $\Delta_s(a,b)>0$. The row $b$ is \emph{$X$-admissible} at $s$ if $\Delta_s(a,b)\ge0$ for every $a\in A_s$ and $\ell^X_s(a,b)=0$ for every tight $a$. Let $\cA_X(s)$ be the set of $X$-admissible rows at $s$.
+\end{definition}
+
+Strict controls of an admissible row may leak out of $X$. Since $\max_aL^a_s(b;w)\ge F_s(w)=w_s$ for every $b$, an admissible row has $\max_aL^a_s(b;w)=w_s$, and its set of tight controls is the nonempty compact set of maximizers. If $X\subseteq X'$ then $\cA_X(s)\subseteq\cA_{X'}(s)$. The set $\cA_X(s)$ is Borel: it consists of the rows with $\max_aL^a_s(b;w)\le w_s$, a closed condition, at which the largest leakage $\ell^X_s(a,b)$ over the maximizers $a$, an upper semicontinuous function of $b$, vanishes. It need not be closed.
+
+\begin{definition}[Peeling]\label{def:peel}
+Let $X\subseteq S$, $v<0$ and $D=\{s\in X:w_s=v\}$, and let a set $\mathcal R_s\subseteq\cB_s$ of allowed rows be given for each $s\in D$. A state $s$ \emph{can be peeled from} $D'\subseteq D$ if some $b\in\mathcal R_s$ satisfies
+\begin{equation}\label{eq:peel}
+ \sum_{t\in D'}P_{st}(a,b)<1\qquad\text{for every control } a \text{ tight for } b .
+\end{equation}
+\emph{Peeling} $D$ removes, one at a time, a state that can be peeled from the set of states not yet removed, as long as there is one. The set left at the end is the \emph{remainder}; $D$ \emph{peels completely} if the remainder is empty, and the \emph{rank} $\rho(s)$ of $s$ is the step at which it is removed.
+\end{definition}
+
+Condition \eqref{eq:peel} says that every tight control has a positive probability of terminating, of leaving the states not yet peeled, or, in terms of ranks, of moving to a state of smaller rank. Removing states makes \eqref{eq:peel} easier to satisfy. Hence the remainder does not depend on the order of removal: it is the largest set $R\subseteq D$ such that no state of $R$ can be peeled from $R$. (The union of two sets with this property has it; peeling never removes a state of the largest such set; and the set left at the end has the property.) With fixed rows, $\mathcal R_s=\{b_s\}$, $D$ peels completely if and only if there is a ranking $\rho:D\to\{1,\dots,|D|\}$ with $\sum_{t\in D,\,\rho(t)\ge\rho(s)}P_{st}(a,b_s)<1$ for every $s\in D$ and every control $a$ tight for $b_s$.
+
+\begin{definition}[Adaptive test]\label{def:adaptive}
+For $X\subseteq S$ let $\Phi(X)$ be $X$ minus the states $s$ with $\cA_X(s)=\emptyset$ and minus, for each negative value $v$ of $w$ on $X$, the remainder of $D_v(X)=\{s\in X:w_s=v\}$ peeled with $\mathcal R_s=\cA_X(s)$. Put $X_0=S$ and $X_{i+1}=\Phi(X_i)$. The sequence decreases and is constant after at most $|S|$ steps; its final value is $X_*$.
+\end{definition}
+
+\begin{lemma}\label{lem:largest}
+$X_*$ is the largest set $X\subseteq S$ such that $\cA_X(s)\ne\emptyset$ for every $s\in X$ and every negative level $D_v(X)$ peels completely with $\mathcal R_s=\cA_X(s)$. In particular $X_*$ does not depend on the order in which the deletions are made.
+\end{lemma}
+
+\begin{proof}
+$X_*$ has the two properties because $\Phi(X_*)=X_*$. Let $X$ have them; we show $X\subseteq X_i$ for all $i$. Suppose $X\subseteq X_i$. A state of $X$ has an $X$-admissible row, which is $X_i$-admissible. Let $R$ be the remainder of $D_v(X_i)$ and suppose $R\cap X\ne\emptyset$. In the complete peeling of $D_v(X)$, let $s$ be the first state of $R\cap X$ to be removed, with row $b\in\cA_X(s)$. All of $R\cap X$ is still present at that step, so $\sum_{t\in R\cap X}P_{st}(a,b)<1$ for every tight $a$; and a tight control of an $X$-admissible row puts no mass outside $X$, so $\sum_{t\in R}P_{st}(a,b)<1$. Since $b$ is $X_i$-admissible, $s$ can be peeled from $R$, a contradiction. Hence $X\subseteq\Phi(X_i)=X_{i+1}$. The argument shows more: if $X$ has the two properties and $X\subseteq Y$, then every state of $X$ has a $Y$-admissible row and lies in no remainder of a negative level $D_v(Y)$ peeled with $\mathcal R_s=\cA_Y(s)$. Hence a procedure that deletes from the current set $Y$, one or several at a time and in any order, states without a $Y$-admissible row or in such a remainder, until no such state is left, never deletes a state of $X_*$, and it ends at a set with the two properties, that is, at $X_*$.
+\end{proof}
+
+\begin{definition}[Stationary test]\label{def:stationary}
+The \emph{stationary test} holds for $I\subseteq S$ if there are a set $X\supseteq I$, a constant $c>0$ and rows $b_s\in\cB_s$ for $s\in X$ such that
+\begin{equation}\label{eq:ratio}
+ \Delta_s(a,b_s)\ \ge\ c\,\ell^X_s(a,b_s)\qquad(s\in X,\ a\in A_s),
+\end{equation}
+and every negative level $D_v(X)$ peels completely with the fixed rows $\mathcal R_s=\{b_s\}$.
+\end{definition}
+
+Condition \eqref{eq:ratio} implies that $b_s$ is $X$-admissible. It asks for a uniform lower bound $c$ on the ratio of slack to leakage. The peeling condition with fixed rows is not the adaptive test: it uses the same rows as \eqref{eq:ratio}.
+
+\begin{mainthm}[Attainment]\label{thm:attain}
+Assume Assumption~\ref{ass:product}.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt,topsep=3pt]
+\item If $s\notin X_*$, then $\sup_\pi\E_{s,\sigma,\pi}Y>w_s$ for every lawful policy $\sigma$.
+\item Assume also Assumption~\ref{ass:record}. For every $\varepsilon>0$ there is a lawful policy $\sigma^*$ with $\sup_\pi\E_{s,\sigma^*,\pi}Y=w_s$ for every $s\in X_*$ and $\sup_\pi\E_{s,\sigma^*,\pi}Y\le w_s+\varepsilon$ for every $s\notin X_*$. Hence $X_*$ is the set of states at which some lawful policy attains the cap.
+\item For $I\subseteq S$, some stationary product policy attains the cap at every state of $I$ if and only if the stationary test holds for $I$.
+\item If every $A_s$ is finite, the stationary test holds for $I=X_*$. Hence one stationary product policy attains the cap at every state of $X_*$, and no lawful policy attains it at any other state.
+\end{enumerate}
+Parts (a), (c) and (d) do not use Assumption~\ref{ass:record}.
+\end{mainthm}
+
+The policy $\sigma^*$ of part (b) draws from fixed rows as long as play stays in $X_*$, and after the first move out of $X_*$ switches, once and for all, to a stationary policy whose precision depends on the executed tester control (Section~\ref{sec:adaptive}). For semialgebraic data the tests can be decided (Proposition~\ref{prop:decide}).
+
+\begin{lemma}[No negative tail]\label{lem:notail}
+Let $X\subseteq S$ and rows $b_s$ $(s\in X)$ satisfy $\Delta_s(a):=\Delta_s(a,b_s)\ge0$ for all $s\in X$ and $a\in A_s$. Let $v<0$ be such that $D=D_v(X)$ peels completely with the fixed rows, with ranks $\rho$. Consider any opposing policy, tester policy and initial state, and a stopping time $\tau$ with respect to $(\cF_n)$, such that at every stage $n<\tau$ at which play is live in $D$ the opponents draw fresh from $b_{s_n}$, and
+\[
+ \E\sum_{n<\tau}\Delta_{s_n}(a_n)\,\one\{\text{play is live in } D \text{ at stage } n\}<\infty .
+\]
+Then, almost surely, there is no $n$ such that $\tau=\infty$ and play is live in $D$ at every stage $m\ge n$.
+\end{lemma}
+
+\begin{proof}
+For $s\in D$ let $\varpi_s(a)=1-\sum_{t\in D,\,\rho(t)\ge\rho(s)}P_{st}(a,b_s)$, the probability that the stage terminates, leaves $D$ or moves to a smaller rank. Let $T_s=\{a:\Delta_s(a)=0\}$, a compact set. By the peeling condition $\varpi_s>0$ on $T_s$, and $\varpi_s$ is continuous, so $p_0=\min_{s\in D}\min_{a\in T_s}\varpi_s(a)>0$ (put $p_0=1$ if all $T_s$ are empty). There is $\eta>0$ such that $\varpi_s(a)\ge p_0/2$ whenever $s\in D$ and $\Delta_s(a)<\eta$: otherwise there are $s$ and $a_i$ with $\Delta_s(a_i)\to0$ and $\varpi_s(a_i)<p_0/2$, and a limit point $a$ of $(a_i)$ lies in $T_s$ and has $\varpi_s(a)\le p_0/2$. The number of stages $n<\tau$ live in $D$ with $\Delta_{s_n}(a_n)\ge\eta$ is at most $1/\eta$ times the sum in the summability hypothesis, so it has finite expectation and is finite almost surely. It therefore suffices to show $\Prob(G_n)=0$ for each $n$, where $G_n$ is the event that $\tau=\infty$ and, at every stage $m\ge n$, play is live in $D$ and $\Delta_{s_m}(a_m)<\eta$.
+
+Call stage $m$ a \emph{progress stage} if its transition terminates, leaves $D$, or reaches a state of smaller rank. On the event $C_m=\{m<\tau,\ \text{play live in } D \text{ at } m,\ \Delta_{s_m}(a_m)<\eta\}\in\cF_m$, the opponents' draw at stage $m$ is fresh from $b_{s_m}$, so $\Prob(\text{stage } m \text{ is a progress stage}\mid\cF_m)=\varpi_{s_m}(a_m)\ge p_0/2$. Let $n_D=|D|$. Within $G_n$ at most $n_D-1$ consecutive stages can be progress stages, since each of them lowers the rank and none leaves $D$. Hence, for $m\ge n$, the event $H_m$ that every stage $m+i$, $0\le i<n_D$, either lies outside $C_{m+i}$ or is a progress stage, is disjoint from $G_n$. Conditioning successively on $\cF_{m+n_D-1},\dots,\cF_m$ gives $\Prob(H_m\mid\cF_m)\ge(p_0/2)^{n_D}$. Applying this to the blocks starting at $n,n+n_D,n+2n_D,\dots$ gives $\Prob(G_n)\le\bigl(1-(p_0/2)^{n_D}\bigr)^J$ for every $J$, so $\Prob(G_n)=0$.
+\end{proof}
+
+\subsection{Necessity of the adaptive test}\label{sec:necessity}
+
+We prove Theorem~\ref{thm:attain}(a). Fix a lawful policy $\sigma$ with rows $b$. By Lemma~\ref{lem:reduction} we compute with fresh draws from $b$, and all values $V_T$ below refer to these rows. The proof constructs, for every $s\notin X_*$, a continuation rule whose value from the initial history $(s)$ exceeds $w_s$. Some care is needed: the tester's gain at a single history can be arbitrarily small, there may be a continuum of histories, and a copied rule must not be ended by imposing a particular control, which could change its plays that never terminate. We therefore work with countable families of rules and with their best members.
+
+\paragraph{Families of rules.} For a countable family $\cT=\{T_1,T_2,\dots\}$ of continuation rules let $M^m(h)=\max_{i\le m}V_{T_i}(h)$ and $M(h)=\sup_iV_{T_i}(h)=\lim_mM^m(h)$; these are Borel functions with values in $[-\Lambda,\Lambda]$. The rule $\mathrm{Best}_m$ follows, from its starting history $h$, the rule $T_i$ with the least index $i\le m$ that attains $M^m(h)$; this choice is Borel and $V_{\mathrm{Best}_m}(h)=M^m(h)$. For a public decision history $h$ with $s=s(h)$ and a control $a$, let $\mu_{h,a}$ be the law of the next public decision history on the event that the stage does not terminate, under the row $b(h)$; it has total mass $\sum_tP_{st}(a,b(h))$, and $\int g(s(h'))\,\mu_{h,a}(dh')=\sum_tP_{st}(a,b(h))\,g(t)$ for every function $g$ on $S$. The rule that plays $a$ at $h$ and then follows $\mathrm{Best}_m$ from the next history has value
+\begin{equation}\label{eq:onestep}
+\begin{split}
+ r_s(a,b(h))+\int M^m\,d\mu_{h,a}\ &\xrightarrow[m\to\infty]{}\ r_s(a,b(h))+\int M\,d\mu_{h,a}\\
+ &=L^a_s(b(h);w)+\int\bigl(M(h')-w_{s(h')}\bigr)\,\mu_{h,a}(dh'),
+\end{split}
+\end{equation}
+where the limit is monotone, by monotone convergence.
+
+\paragraph{The induction.} We show by induction on $i$ that there is a countable family $\cT_i$ with $M_i\ge w_{s(\cdot)}$ on $\cH$ and $M_i(h)>w_{s(h)}$ whenever $s(h)\notin X_i$, where $M_i$ is the supremum of the values of the rules of $\cT_i$. For $i=0$ let $\cT_0=\{R_1,R_2,\dots\}$ be the rules of Theorem~\ref{thm:cap}(iii); then $M_0\ge w_{s(\cdot)}$, and $X_0=S$.
+
+Suppose $\cT_i$ is given, let $X=X_i$, and write $M=M_i$ and $M^m$ for the corresponding maxima. Let $\mathcal N$ be the set of histories $h$ with $s(h)\in X$ and $b(h)\notin\cA_X(s(h))$, a Borel set. For $h\in\mathcal N$ with $s=s(h)$ and $b=b(h)$ define a control $a^*(h)$ as follows. If $\max_aL^a_s(b;w)>w_s$, let $a^*(h)$ maximize $L^a_s(b;w)$. Otherwise $\max_aL^a_s(b;w)=w_s$, so every control has $\Delta_s(a,b)\ge0$, and since $b$ is not admissible some maximizer has positive leakage; let $a^*(h)$ maximize $\ell^X_s(\cdot,b)$ over the maximizers. The map $a^*$ can be chosen Borel.
+
+\emph{Escape rules.} $\mathrm{Esc}_m$ plays $a^*(h)$ at a starting history $h\in\mathcal N$ and then follows $\mathrm{Best}_m$ of $\cT_i$; at other starting histories it follows $R_1$. For $h\in\mathcal N$ its value is nondecreasing in $m$, and by \eqref{eq:onestep} its limit is $L^{a^*}_s(b;w)+\int(M-w_{s(\cdot)})\,d\mu_{h,a^*}$. In the first case $L^{a^*}_s(b;w)>w_s$ and the integral is nonnegative. In the second case $L^{a^*}_s(b;w)=w_s$, the measure $\mu_{h,a^*}$ gives mass $\ell^X_s(a^*,b)>0$ to histories ending outside $X$, where $M-w_{s(\cdot)}>0$, and is nonnegative elsewhere. In both cases $\lim_mV_{\mathrm{Esc}_m}(h)>w_{s(h)}$.
+
+\emph{Stay rules.} Let $v<0$ and let $R$ be the remainder of $D_v(X)$ peeled with $\mathcal R_s=\cA_X(s)$. If $s\in R$ and $b\in\cA_X(s)$, then, since $s$ cannot be peeled from $R$, some control tight for $b$ satisfies $\sum_{t\in R}P_{st}(a,b)=1$; choose such a control in a Borel way. $\mathrm{Stay}_{v,m}$, started at a history ending in $R$, plays these tight controls as long as the current history $h'$ ends in $R$ with $b(h')\in\cA_X(s(h'))$; at the first history $h'\in\mathcal N$ it follows $\mathrm{Esc}_m$ from $h'$. Started elsewhere it follows $R_1$. Under the tight controls play stays live in $R$ with probability one, so every history met before the switch ends in $R$. Let $\tau$ be the switching stage. The law of play up to $\tau$ does not depend on $m$; on $\{\tau=\infty\}$ play never terminates and pays $0$. Hence, for $h$ ending in $R$,
+\[
+ V_{\mathrm{Stay}_{v,m}}(h)=\E\bigl[V_{\mathrm{Esc}_m}(h_\tau);\ \tau<\infty\bigr]\ \xrightarrow[m\to\infty]{}\ \E\bigl[\lim_mV_{\mathrm{Esc}_m}(h_\tau);\ \tau<\infty\bigr],
+\]
+by monotone convergence. On $\{\tau<\infty\}$ the integrand exceeds $w_{s(h_\tau)}=v$. If $\Prob(\tau<\infty)>0$ the limit exceeds $v\,\Prob(\tau<\infty)\ge v$; otherwise it is $0>v$. In both cases $\sup_mV_{\mathrm{Stay}_{v,m}}(h)>v=w_{s(h)}$.
+
+Let $\cT_{i+1}$ consist of $\cT_i$, the rules $\mathrm{Esc}_m$ and the rules $\mathrm{Stay}_{v,m}$ for all $m\ge1$ and all negative values $v$. It is countable and $M_{i+1}\ge M_i$. A state of $X_i\setminus X_{i+1}$ either has no $X_i$-admissible row, so that every history ending there lies in $\mathcal N$ and the escape rules give $M_{i+1}>w$ there, or lies in a remainder $R$, where the stay rules give $M_{i+1}>w$. This completes the induction.
+
+For $s\notin X_*$ the final family therefore contains a rule $T$ with $V_T((s))>w_s$, and the tester policy that follows $T$ from the first stage obtains $V_T((s))$ by Lemma~\ref{lem:reduction}. The argument uses the row $b(h)$, which the tester knows from the policy, and never the current draw; it does not use Assumption~\ref{ass:record}.
+
+\subsection{The adaptive policy}\label{sec:adaptive}
+
+We prove Theorem~\ref{thm:attain}(b); Assumption~\ref{ass:record} holds. For $s\in X_*$ with $w_s<0$ let $b_s$ be the row with which $s$ is removed in a complete peeling of its level with $\mathcal R=\cA_{X_*}$, and let $\rho$ be the ranks of that peeling; for $s\in X_*$ with $w_s\ge0$ let $b_s\in\cA_{X_*}(s)$ be arbitrary. Every negative level $D_v(X_*)$ peels completely with the fixed rows $\mathcal R_s=\{b_s\}$, since each state is removed with its recorded row and the sets not yet removed are those of the original peeling. Write $\Delta_s(a)=\Delta_s(a,b_s)\ge0$ and $\ell_s(a)=\ell^{X_*}_s(a,b_s)$. By admissibility $\ell_s(a)>0$ implies $\Delta_s(a)>0$. Let $m(s,a)$ be the least integer $m\ge1$ with $\ell_s(a)\le m\,\Delta_s(a)/2$; it exists for every $a$, and $a\mapsto m(s,a)$ is Borel because $\{a:\ell_s(a)\le m\Delta_s(a)/2\}$ is closed. Let $u^m$ and $\sigma_{u^m}$ be as in Theorem~\ref{thm:cap}(ii), and fix $m_\varepsilon\ge1/\varepsilon$.
+
+\paragraph{The policy.} If the initial state is not in $X_*$, the opponents use $\sigma_{u^{m_\varepsilon}}$ throughout. If it is in $X_*$, then as long as play is in $X_*$ they draw fresh from $b_s$ at the current state $s$. At the first stage $n$ at which play moves from a state $s_n\in X_*$ to a live state outside $X_*$, the executed control $a_n$ is recorded in the observation by Assumption~\ref{ass:record}, and from stage $n+1$ on the opponents use $\sigma_{u^m}$ with $m=m(s_n,a_n)$. This is a public-row policy, hence lawful. The switch uses the executed control only after it has been executed; it does not anticipate the tester's draw. One index serves all outside successors of the same control.
+
+\paragraph{Outside $X_*$.} From an initial state outside $X_*$ the tester obtains at most $u^{m_\varepsilon}_s\le w_s+\varepsilon$ by Lemma~\ref{lem:upper}.
+
+\paragraph{Inside $X_*$.} Fix a tester policy and an initial state $s_0\in X_*$. Let $\tau$ be the first stage at which play is live outside $X_*$ ($\tau=\infty$ if there is none). For $n\le\tau$ let $Z_n=w_{s_n}$ if $n<\tau$ and play is live, $Z_n$ the payment received if play terminated before $n$, and $Z_\tau=u^{m}_{s_\tau}$ with $m=m(s_{\tau-1},a_{\tau-1})$ on $\{\tau<\infty\}$. At a live stage $n<\tau$, given $\cF_n$ (which contains $a_n$),
+\begin{align*}
+ \E[Z_{(n+1)\wedge\tau}\mid\cF_n]&\le r_s(a_n,b_s)+\sum_{t\in X_*}P_{st}(a_n,b_s)w_t+\sum_{t\notin X_*}P_{st}(a_n,b_s)\Bigl(w_t+\frac1{m(s,a_n)}\Bigr)\\
+ &=L^{a_n}_s(b_s;w)+\frac{\ell_s(a_n)}{m(s,a_n)}\le w_s-\frac{\Delta_s(a_n)}2,
+\end{align*}
+with $s=s_n$. Conditioning on the tester's control in this computation does not disclose it to the opponents. So $(Z_{n\wedge\tau})$ is a bounded supermartingale, it converges almost surely, and, summing the expected decreases, $\E\sum_{n<\tau}\Delta_{s_n}(a_n)<\infty$.
+
+We compare $Y$ with the limit. On $\{\tau<\infty\}$, Lemma~\ref{lem:upper}, applied for each $m\ge1$ with $u=u^m$ and the stopping time equal to $\tau$ on $\{m(s_{\tau-1},a_{\tau-1})=m\}$ and to $\infty$ elsewhere (a stopping time, since $a_{\tau-1}$ is known at stage $\tau$), gives $\E[Y\mid\cF_\tau]\le Z_\tau$: the number $u^m_{s_\tau}$ bounds the conditional expected payoff of the future under any tester continuation, including one that uses the whole earlier history. On $\{\tau=\infty\}$ with termination, $Y$ equals the limit. On $\{\tau=\infty\}$ with Never, $Z_n=w_{s_n}$ takes finitely many values and converges, so play is eventually in one level $D_v(X_*)$. If $v\ge0$ then $Y=0\le v$. The event that $v<0$ has probability zero by Lemma~\ref{lem:notail}, applied with $X=X_*$, the rows $b_s$, the level $D_v(X_*)$ and the stopping time $\tau$. By bounded convergence $\E Y\le\lim_n\E Z_{n\wedge\tau}\le Z_0=w_{s_0}$. Since $w_{s_0}$ is the infimum over lawful policies, the tester's supremum equals $w_{s_0}$.
+
+\paragraph{Conclusion.} The policy attains the cap at every state of $X_*$, and by part (a) no lawful policy attains it outside $X_*$. This proves part (b).
+
+\subsection{The stationary test}\label{sec:stationaryproof}
+
+We prove Theorem~\ref{thm:attain}(c).
+
+\paragraph{Necessity.} Let a stationary product policy $\sigma$ with rows $b_s$ attain the cap at every state of $I$, and let $U_s=\sup_\pi\E_{s,\sigma,\pi}Y$, whether or not the supremum is attained. Then $U\ge w$, and $U_s=w_s$ for $s\in I$. For every $s$ and $a\in A_s$ we have $U_s\ge L^a_s(b_s;U)$: the tester can play $a$ at the first stage and then, at each of the finitely many possible live successors $t$, a policy that is $\eta$-optimal from $t$; since $\sigma$ draws fresh at every stage and ignores the past, the continuation from $t$ is the game started at $t$, so the tester obtains at least $L^a_s(b_s;U)-\eta$, for every $\eta>0$. Let $X=\{s:U_s=w_s\}\supseteq I$ and $c=\min_{t\notin X}(U_t-w_t)>0$ ($c=1$ if $X=S$). For $s\in X$,
+\[
+ w_s=U_s\ge L^a_s(b_s;U)=L^a_s(b_s;w)+\sum_tP_{st}(a,b_s)(U_t-w_t)\ge L^a_s(b_s;w)+c\,\ell^X_s(a,b_s),
+\]
+which is \eqref{eq:ratio}. Suppose a negative level $D_v(X)$ had a nonempty remainder $R$ when peeled with the fixed rows. Each $s\in R$ has a control $a_s$, tight for $b_s$, with $\sum_{t\in R}P_{st}(a_s,b_s)=1$. The tester who plays $a_s$ at every $s\in R$ keeps play live in $R$ forever and obtains $0>v=w_s=U_s$ from $s\in R$, a contradiction. So the stationary test holds for $I$.
+
+\paragraph{Sufficiency.} Let $X\supseteq I$, $c$ and $(b_s)_{s\in X}$ satisfy the stationary test. By Theorem~\ref{thm:cap}(ii) there is $u\in\Cm$ with $w\le u$ and $\|u-w\|_\infty<c/2$. For $s\notin X$ let $b_s$ minimize $\max_aL^a_s(b;u)$, and let $\sigma$ be the stationary product policy with rows $(b_s)_{s\in S}$. Put $g_s=w_s$ for $s\in X$ and $g_s=u_s$ for $s\notin X$; then $w\le g\le u$. For $s\in X$ and every $a$, by \eqref{eq:ratio},
+\[
+ L^a_s(b_s;g)=L^a_s(b_s;w)+\sum_{t\notin X}P_{st}(a,b_s)(u_t-w_t)\le w_s-\Delta_s(a,b_s)+\frac c2\,\ell^X_s(a,b_s)\le g_s-\frac{\Delta_s(a,b_s)}2 .
+\]
+For $s\notin X$, $L^a_s(b_s;g)\le L^a_s(b_s;u)\le F_s(u)\le u_s=g_s$, and if $u_s<0$ then $L^a_s(b_s;g)\le g_s-\kappa$ with $\kappa=\min\{u_t-F_t(u):u_t<0\}>0$. Fix a tester policy and an initial state, and let $Z_n$ be $g_{s_n}$ while play is live and the payment after termination. As in Lemma~\ref{lem:upper}, $Z$ is a bounded supermartingale; states $t\notin X$ with $u_t<0$ are visited finitely often almost surely; and $\E\sum_n\Delta_{s_n}(a_n)\one\{s_n\in X\}<\infty$. On Never, $Z$ converges and takes finitely many values, so it is eventually constant, equal to some $v$. If $v\ge0$, then $Y=0\le v$. If $v<0$, play is eventually in states of $X$ with $w=v$, since negative outside states are visited finitely often; this has probability zero by Lemma~\ref{lem:notail} with $\tau=\infty$. Hence $Y\le\lim Z$ almost surely and $\E Y\le g_{s_0}$; for $s_0\in X$ this is $w_{s_0}$, so $\sigma$ attains the cap on $X\supseteq I$. From states outside $X$, $\sigma$ guarantees at most $u_{s}<w_{s}+c/2$.
+
+\subsection{Finite controls}\label{sec:finite}
+
+We prove Theorem~\ref{thm:attain}(d). Let every $A_s$ be finite and take $X=X_*$ with the rows $b_s$ of Section~\ref{sec:adaptive}. The negative levels of $X_*$ peel completely with these fixed rows (Section~\ref{sec:adaptive}). For $s\in X_*$ and the finitely many controls $a$ with $\ell_s(a)>0$ we have $\Delta_s(a)>0$, so $c=\min\{\Delta_s(a)/\ell_s(a):\ell_s(a)>0\}$ is positive ($c=1$ if there is no such control), and \eqref{eq:ratio} holds. By part (c) one stationary product policy attains the cap on $X_*$, and by part (a) no lawful policy attains it elsewhere.
+
+With compact controls the argument fails: a strict control may approach tightness faster than its leakage vanishes, so that the infimum of $\Delta_s(a)/\ell_s(a)$ is $0$. The adaptive policy chooses its precision after the executed control is observed; a stationary policy must use one precision for all controls. Section~\ref{sec:ex-compact} gives an example.
+
+\subsection{Decidability}\label{sec:decide}
+
+\begin{proposition}\label{prop:decide}
+Assume that every $A_s$ is a compact semialgebraic subset of some $\R^{d_s}$ and every $r_s(\cdot,\beta)$ and $P_{st}(\cdot,\beta)$ is a continuous semialgebraic function, all defined by polynomials with rational coefficients, and that these data are given as quantifier-free formulas with rational coefficients that define each $A_s$ and the graph of each $r_s(\cdot,\beta)$ and $P_{st}(\cdot,\beta)$, together with the finite sets $B_{js}$. Then the following can be computed from these formulas, by quantifier elimination in the first-order theory of the ordered field of real numbers:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt,topsep=3pt]
+\item every $w_s$ is a real algebraic number, and a nonzero polynomial with rational coefficients that vanishes at $w_s$, together with an interval with rational endpoints that isolates $w_s$ among its roots, can be computed;
+\item the set $X_*$ can be computed;
+\item for every $I\subseteq S$ it can be decided whether the stationary test holds for $I$, and when it holds a set $X$, rows $b_s$ with real algebraic coordinates and a rational constant $c>0$ satisfying Definition~\ref{def:stationary} can be computed;
+\item for every rational $\varepsilon>0$ a vector $u\in\Cm$ with real algebraic coordinates and $w\le u\le w+\varepsilon\one$, together with real algebraic rows that minimize $\max_aL^a_s(b;u)$, can be computed.
+\end{enumerate}
+\end{proposition}
+
+These are decidability statements. We give no algorithm beyond what quantifier elimination provides, no bound on the running time or on the degrees, and no claim that the rows can be chosen rational; no procedure of this kind is implemented in the programs of Section~\ref{sec:code}.
+
+\begin{proof}
+The set $\cB_s$ is defined by linear equations and inequalities, and $L^a_s(b;u)$ is a polynomial in $(b,u)$ whose coefficients are semialgebraic functions of $a$. Hence ``$F_s(u)\le z$'', which says $\exists b\in\cB_s\ \forall a\in A_s\ L^a_s(b;u)\le z$, and ``$F_s(u)\ge z$'', which says $\forall b\ \exists a\ L^a_s(b;u)\ge z$, are first-order formulas over the ordered field of real numbers with rational coefficients. So are the cones, their closures (a point is in the closure if for every $\varepsilon>0$ there is a point of the cone within $\varepsilon$) and, by Theorem~\ref{thm:cap}(i), the singleton $\{w\}$. By the Tarski--Seidenberg theorem in its effective form (\hyperlink{cite.bpr2006}{Basu et~al.}, \hyperlink{cite.bpr2006}{2006}) each such formula is equivalent to a quantifier-free formula with rational coefficients that can be computed. For (i), the formula ``$\exists$ the other coordinates: the vector is in both closures'' in the variable $w_s$ has the single solution $w_s$, so $w_s$ is a root of one of the polynomials of the quantifier-free formula; isolating its real roots and testing the formula on them identifies $w_s$. For (ii), admissibility of a row, condition \eqref{eq:peel} and the remainders are first-order in $(b,w)$, and every step of the adaptive test asks finitely many sentences of this kind, with $w$ given by its defining formula. For (iii), there are finitely many sets $X\supseteq I$ and finitely many rankings of the negative levels, and for each the existence of $c>0$ and rows satisfying \eqref{eq:ratio} and the rank form of the peeling condition is a first-order sentence. If it holds, the set of such $(c,b)$ is a nonempty semialgebraic set defined over the rationals, which contains a point with real algebraic coordinates that can be computed (\hyperlink{cite.bpr2006}{Basu et~al.}, \hyperlink{cite.bpr2006}{2006}); since every smaller positive constant works with the same rows, $c$ can be replaced by a positive rational. Part (iv) is the same argument for the nonempty set $\{u\in\Cm:w\le u\le w+\varepsilon\one\}$ and then for the minimizing rows.
+\end{proof}
+
+The ingredients of the policy of Theorem~\ref{thm:attain}(b) at a given precision, namely the rows of the final pass and the vectors $u^m$, can be computed by the arguments of (ii), (iii) and (iv): at each step of the final peeling, the set of $X_*$-admissible rows with which the state can be peeled is a nonempty semialgebraic set defined over the rationals, and it contains a computable point with real algebraic coordinates; the policy as a whole uses infinitely many precisions, and we do not bound its memory.
+
+\section{Finite predictive memory}\label{sec:memory}
+
+The policy of Theorem~\ref{thm:attain}(b) uses a countable set of precisions, chosen after the executed control is observed. Could finite memory do the same, for example by storing the last executed control in a continuously varying distribution over finitely many private registers? For the following architecture the answer is no.
+
+\begin{definition}[Finite predictive implementation]\label{def:fpi}
+A \emph{finite predictive implementation} consists of a finite set $Q$ of public modes, finite register sets $R_1,\dots,R_k$ with $R=\prod_jR_j$, laws $\beta_j(s,q,r_j)\in\Delta(B_{js})$, and Borel update kernels, such that, with $K$ the set of product probability measures on $R$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt,topsep=3pt]
+\item at a stage in state $s$ with mode $q$ and register vector $r$, opponent $j$ draws its action from $\beta_j(s,q,r_j)$, independently of the other opponents and of the tester's randomization given $(s,q,r)$;
+\item after a stage that does not terminate, with observation $o$, the new mode is $q'=\kappa(s,q,o)$ for a Borel map $\kappa$, so that the sequence of modes is a function of the public decision history, and opponent $j$'s new register is drawn from a kernel of $(s,q,r_j,\beta_j,o)$ with its own private noise, the noises of the opponents being independent;
+\item there is a Borel map $\Phi$ with the following property. Call $(s,q,\pi)$ with $\pi\in K$ a \emph{configuration}: play is at $s$, the mode is $q$, and given the public record and the tester's information the register vector has law $\pi$. For every configuration and every tester policy, after a stage with observation $o$ and new mode $q'$, the conditional law of the new register vector given the public record and the tester's information is $\Phi(s,q,\pi,o,q')\in K$.
+\end{enumerate}
+Started at $s_0$, the implementation uses a mode $q_0(s_0)$ and a law $\pi_0(s_0)\in K$ of the initial registers, independent of the tester's randomization. The tester knows all of these data.
+\end{definition}
+
+Condition (iii) is required from every product law, not only from $\pi_0$: the posterior must stay a product after a restart of the same kernels from any product prior. It holds, for example, when every executed opposing action is recorded, each register update depends only on the opponent's own register, its own action and the public record, and mode updates use only public inputs; the proof is that of Lemma~\ref{lem:tapes}. In this architecture an observed control can enter an update, but it can be used at a later stage only through the finitely many modes and registers. Public randomness in the mode update is covered by enlarging every observation by an independent uniform component, which every player observes and the map $\kappa$ may read (a kernel into the finite set $Q$ is a Borel function of its arguments and of such a uniform variable). This changes neither $r$ nor $P$, hence neither $F$, the cap $w$ (Theorem~\ref{thm:cap}), nor the tests of Section~\ref{sec:tests}; so Corollary~\ref{cor:memory} applies to the enlarged game, and its conclusion is a statement about the original data.
+
+\begin{lemma}\label{lem:fpi}
+Under Definition~\ref{def:fpi}, the implementation restarted at a configuration $(s,q,\pi)$ is a lawful policy started at $s$; its current row is $b(s,q,\pi)=\bigotimes_j\sum_{r_j}\pi_j(r_j)\,\beta_j(s,q,r_j)$, where $\pi_j$ are the marginals of $\pi$. Let $U(s,q,\pi)$ be the tester's best-response payoff against this restart. Then $U(s,q,\pi)\ge w_s$ under Assumption~\ref{ass:product}, and $|U(s,q,\pi)-U(s,q,\pi')|\le\Lambda\|\pi-\pi'\|_1$.
+\end{lemma}
+
+\begin{proof}
+By (ii) the modes are functions of the public decision history. By (iii) and induction, given the public record and the tester's information at each stage the registers have a product law that is a Borel function of the public record, obtained by iterating $\Phi$; by (i) the opponents' actions are then independent, with the stated marginals. So Assumption~\ref{ass:product} holds, and $U\ge w_s$ by the definition of the cap. For a fixed tester policy, the payoff from $(s,q,\pi)$ is $\sum_{z\in R}\pi(z)Y_z$, where $Y_z$ is the expected payoff given the initial register vector $z$; it does not depend on $\pi$ and $|Y_z|\le\Lambda$. So each such payoff is $\Lambda$-Lipschitz in $\pi$ for the $\ell^1$ norm. The set of tester policies does not depend on $\pi$, so the supremum $U$ is $\Lambda$-Lipschitz too.
+\end{proof}
+
+\begin{maincor}\label{cor:memory}
+Assume Assumption~\ref{ass:product}. If a finite predictive implementation attains the cap at every state of $I\subseteq S$, then the stationary test holds for $I$. Hence a stationary product policy attains the cap at every state of $I$.
+\end{maincor}
+
+\begin{proof}
+Call a configuration \emph{exact} if $U(s,q,\pi)=w_s$, and let $X$ be the set of states $s$ that have an exact configuration $(s,q,\pi)$; then $I\subseteq X$. By Lemma~\ref{lem:fpi}, $U(s,q,\cdot)-w_s$ is continuous and nonnegative on the compact set $K$, and positive for $s\notin X$; since $S$ and $Q$ are finite, $\delta=\min\{U(s,q,\pi)-w_s:\ s\notin X,\ q\in Q,\ \pi\in K\}$ is positive ($\delta=1$ if $X=S$).
+
+\emph{One step.} Let $c=(s,q,\pi)$ be exact, $b=b(c)$ and $a\in A_s$. After a stage that does not terminate, let $c'=(t,q',\pi')$ be the next configuration, with $q'=\kappa(s,q,o)$ and $\pi'=\Phi(s,q,\pi,o,q')$; the tester can compute it. We show
+\begin{equation}\label{eq:fpistep}
+ w_s\ \ge\ r_s(a,b)+\E\bigl[U(c');\ \text{live}\bigr].
+\end{equation}
+Let $\eta>0$. For each $(t,q')$ choose a finite set $N_{t,q'}\subseteq K$ such that every point of $K$ is within $\ell^1$-distance $\eta/(3\Lambda)$ of $N_{t,q'}$, and for each $\nu\in N_{t,q'}$ a tester policy with payoff at least $U(t,q',\nu)-\eta/3$ from $(t,q',\nu)$. The tester plays $a$ at the first stage and then, at the next configuration $(t,q',\pi')$, follows the policy chosen for the first nearest point $\nu$ of $N_{t,q'}$ to $\pi'$ in a fixed enumeration; this is a Borel choice, although $\pi'$ may take a continuum of values. By (iii) the continuation from $c'$ is the restart at $c'$, so by the Lipschitz bound the conditional payoff is at least $U(t,q',\nu)-\eta/3-\eta/3\ge U(c')-\eta$. Hence $w_s=U(c)\ge r_s(a,b)+\E[U(c');\text{live}]-\eta$, and \eqref{eq:fpistep} follows. Since $U(c')\ge w_t$, and $U(c')\ge w_t+\delta$ when $t\notin X$, \eqref{eq:fpistep} gives
+\[
+ \Delta_s(a,b)\ \ge\ \delta\,\ell^X_s(a,b)\qquad(a\in A_s).
+\]
+If $a$ is tight for $b$, then \eqref{eq:fpistep} gives $\E[U(c')-w_t;\text{live}]\le0$ with a nonnegative integrand, so the next configuration is exact almost surely.
+
+\emph{Rows.} For $s\in X$ let $\mathcal R_s$ be the set of rows $b(c)$ of exact configurations $c$ at $s$; every row in $\mathcal R_s$ satisfies \eqref{eq:ratio} with the constant $\delta$. We claim that every negative level $D_v(X)$ peels completely with these sets of rows. Otherwise let $R$ be a nonempty remainder. For every $s\in R$ and every exact configuration $c$ at $s$, the state $s$ cannot be peeled from $R$, so some control $a$ tight for $b(c)$ has $\sum_{t\in R}P_{st}(a,b(c))=1$. Such a control can be chosen as a Borel function of the configuration, because the exact configurations at $(s,q)$ form a closed subset of $K$ and $b(s,q,\cdot)$ is continuous. Start at an exact configuration at a state of $R$ and let the tester play these controls. Each control is tight, so the next configuration is exact almost surely, and play stays live in $R$; by induction play stays live in $R$ forever almost surely, and the tester obtains $0>v=w_s=U(c)$, a contradiction.
+
+Record for each state of a negative level the row with which it is removed, and for each state $s\in X$ with $w_s\ge0$ any row of $\mathcal R_s$. These rows, the set $X\supseteq I$ and the constant $\delta$ satisfy the stationary test, and Theorem~\ref{thm:attain}(c) gives the stationary policy.
+\end{proof}
+
+Corollary~\ref{cor:memory} needs no recorded tester control. It concerns the architecture of Definition~\ref{def:fpi} only; other finite architectures, for example with registers whose posterior given the public record is not a product, are not covered.
+
+\section{Examples}\label{sec:examples}
+
+In all examples the payoff of Never is $0$, and unless stated otherwise every observation records the executed controls and actions of all players; then Assumptions~\ref{ass:product} and~\ref{ass:record} hold, by Lemma~\ref{lem:tapes}. State names are written in sans-serif.
+
+\subsection{Strict slack can pay for leakage to an unattained state}\label{sec:ex-two}
+
+The game $G_1$ has one opponent and two states $\st A,\st B$. At $\st B$ the tester and the opponent each choose Stop or Continue. If exactly one of them stops, the tester receives $-1$; if both stop, the tester receives $1$; if both continue, play stays at $\st B$. At $\st A$ the tester chooses Stop, Fast or Slow and the opponent Stop or Continue. If the opponent stops, the game ends with payment $0$, whatever the tester does. If the tester stops and the opponent continues, the tester receives $-\frac12$. If neither stops, Fast moves play to $\st B$, and Slow moves it to $\st A$ or $\st B$ with probability $\frac12$ each.
+
+\begin{proposition}\label{prop:two}
+In $G_1$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt,topsep=3pt]
+\item $w_{\st B}=-1$, and no lawful policy attains it; against a stationary row with stop probability $q>0$ at $\st B$ the tester's best response gives $-1+2q$.
+\item $w_{\st A}=-\frac12$, attained by the stationary product policy that continues at $\st A$ and stops with probability $\frac18$ at $\st B$. Against it the tester's best-response payoffs are $-\frac12$ at $\st A$ and $-\frac34$ at $\st B$, and the controls Stop, Fast and Slow at $\st A$ give $-\frac12$, $-\frac34$ and $-\frac58$ against these values.
+\item $X_*=\{\st A\}$. The row ``continue'' at $\st A$ is admissible although its strict controls Fast and Slow leak to $\st B$, where the cap is not attained; the stationary test holds for $\{\st A\}$ with $c=\frac12$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Every payoff from $\st B$ is at least $-1$, so $w_{\st B}\ge-1$. Against a stationary stop probability $q>0$ at $\st B$, play terminates almost surely, since the opponent stops with probability $q$ at every stage. A stage at which the tester stops pays $-1+2q$ in expectation, and a stage at which only the opponent stops pays $-1$; so every tester policy obtains at most $-1+2q$, and stopping at once obtains $-1+2q$. Letting $q\downarrow0$ gives $w_{\st B}\le-1$. Let $\sigma$ be lawful with stop probabilities $q(h)$ at $\st B$. The tester continues as long as the current row has $q(h)=0$, and stops at the first history $h_\nu$ with $q(h_\nu)>0$. Before $\nu$ the opponent does not stop, so play stays at $\st B$. On $\{\nu<\infty\}$ the expected payoff given $h_\nu$ is $-1+2q(h_\nu)>-1$; on $\{\nu=\infty\}$ play never ends and pays $0>-1$. Hence the expected payoff exceeds $-1$, and $\sigma$ does not attain the cap.
+
+(ii) By stopping at once the tester obtains $(1-p)(-\frac12)\ge-\frac12$ against any stop probability $p$ at $\st A$, so $w_{\st A}\ge-\frac12$. Against the stated policy, by (i) the best response at $\st B$ gives $-\frac34$ (Stop gives $-\frac34$; Continue gives $-\frac18+\frac78(-\frac34)=-\frac{25}{32}$ followed by a best response). At $\st A$, against the values $(-\frac12,-\frac34)$, Stop gives $-\frac12$, Fast $-\frac34$ and Slow $\frac12(-\frac12)+\frac12(-\frac34)=-\frac58$. Play terminates almost surely under this policy: from $\st A$ every continuing stage reaches $\st B$ with probability at least $\frac12$, and at $\st B$ the opponent stops with probability $\frac18$ at every stage. The process equal to $-\frac12$ at $\st A$, $-\frac34$ at $\st B$ and the payment after termination is therefore a bounded supermartingale that converges to the payoff, and the tester obtains at most $-\frac12$ from $\st A$.
+
+(iii) With $w=(-\frac12,-1)$: at $\st B$ a row with $q>0$ lets Stop gain ($-1+2q>-1$), and the row $q=0$ has the tight control Continue, which stays at $\st B$ with probability one; so the level $\{\st B\}$ has remainder $\{\st B\}$ and $\st B$ is removed. At $\st A$ a row with $p>0$ lets Stop gain; the row $p=0$ has the tight control Stop, which terminates, and the strict controls Fast ($\Delta=\frac12$, leakage $1$) and Slow ($\Delta=\frac14$, leakage $\frac12$). So this row is $\{\st A\}$-admissible, the level $\{\st A\}$ peels, and $X_*=\{\st A\}$. The ratio of slack to leakage is $\frac12$ for both strict controls, which gives the stationary test with $c=\frac12$. A rule that required zero leakage of all controls would remove $\st A$.
+\end{proof}
+
+\subsection{Observed compact controls defeat stationary punishment}\label{sec:ex-compact}
+
+The game $G_2$ has one opponent and four states $\st A,\st B,\st C,\st D$. The state $\st B$ is as in $G_1$. At $\st C$ and at $\st D$ the tester and the opponent each choose Stop or Continue; every terminating outcome pays the tester $1$ at $\st C$ and $0$ at $\st D$, and if both continue play stays. At $\st A$ the tester chooses Stop or a control $x\in[0,1]$, so that $A_{\st A}$ is the disjoint union of a point and an interval; the opponent chooses Stop or Continue. If the opponent stops, the tester receives $1$. If the tester stops and the opponent continues, the tester receives $0$. If the tester chooses $x$ and the opponent continues, play moves to $\st B$, $\st C$, $\st D$ with probabilities
+\[
+ x,\qquad x-x^2,\qquad (1-x)^2 .
+\]
+The executed $x$ is recorded in the observation (Assumption~\ref{ass:record}); all other controls are binary. The data are polynomials with rational coefficients, and $\st A$ is visited only at the first stage.
+
+\begin{proposition}\label{prop:compact}
+In $G_2$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt,topsep=3pt]
+\item $w=(w_{\st A},w_{\st B},w_{\st C},w_{\st D})=(0,-1,1,0)$;
+\item the adaptive policy that continues at $\st A$, continues at $\st C$ and $\st D$, and, when play arrives at $\st B$ after the control $x$, stops at $\st B$ with probability $x/4$ at every stage, attains the cap at $\st A$: the control $x$ yields at most $-x^2/2$;
+\item $X_*=\{\st A,\st C,\st D\}$, and for the row ``continue'' at $\st A$ the control $x$ has slack $x^2$ and leakage $x$;
+\item no stationary product policy attains the cap at $\st A$, and, by Corollary~\ref{cor:memory}, no finite predictive implementation does.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) At $\st C$ the tester obtains $1$ by stopping, and no payoff exceeds $1$; at $\st D$ every payoff is $0$; $w_{\st B}=-1$ as in Proposition~\ref{prop:two}, since play cannot leave $\st B$. At $\st A$ stopping gives at least $0$, so $w_{\st A}\ge0$, and (ii) gives $w_{\st A}\le0$.
+
+(ii) A control $x$ reaches $\st B$ with probability $x$, so play arrives at $\st B$ only after a control $x>0$, except on a null event. By Proposition~\ref{prop:two}(i) the tester then obtains at most $-1+2\cdot\frac x4=-1+\frac x2$ from $\st B$, at most $1$ from $\st C$ and $0$ from $\st D$, whatever it does later. So the control $x$ yields at most
+\[
+ x\Bigl(-1+\frac x2\Bigr)+(x-x^2)=-\frac{x^2}2\le0,
+\]
+and Stop yields $0$; randomizing over controls does not help.
+
+(iii) At $\st B$ the argument of Proposition~\ref{prop:two}(iii) removes $\st B$. At $\st C$ and $\st D$ every control is tight for every row and keeps all live mass at the same state, and the caps are nonnegative; so $\st C$ and $\st D$ stay. At $\st A$ a row with stop probability $p>0$ lets Stop gain ($p>0=w_{\st A}$). For $p=0$, Stop is tight and terminates, and the control $x$ has
+\[
+ L^x_{\st A}(w)=x\,(-1)+(x-x^2)\cdot1+(1-x)^2\cdot0=-x^2,
+\]
+so its slack is $x^2$, it is tight only at $x=0$, where its leakage to $\st B$ is $0$, and its leakage is $x$. So this row is admissible for $\{\st A,\st C,\st D\}$, and since $w_{\st A}=0$ no peeling is required.
+
+(iv) If the stationary test held for $\{\st A\}$ with a set $X$, then by Theorem~\ref{thm:attain}(c) and (a), $X\subseteq X_*$, so $\st B\notin X$; the row at $\st A$ would be $X$-admissible, hence $p=0$; and \eqref{eq:ratio} would require $x^2\ge c\,x$ for all $x\in[0,1]$, which fails for $x<c$. Theorem~\ref{thm:attain}(c) and Corollary~\ref{cor:memory} give the two claims. Directly: a stationary row at $\st B$ leaves the tester $-1+\delta$ there, with $\delta=2q>0$ if the stop probability is $q>0$ and $\delta=1$ if $q=0$ (continue forever). If the opponent stops with probability $p>0$ at $\st A$, Stop yields $p>0$. Otherwise the control $x=\delta/2\le1$, followed by a best response at the next state, yields $x(-1+\delta)+(x-x^2)=x\delta-x^2=\delta^2/4>0$.
+\end{proof}
+
+The slack $x^2$ and the leakage $x$ have a ratio that vanishes at the tight control $x=0$; the adaptive test holds at $\st A$, and the uniform condition \eqref{eq:ratio} fails.
+
+\subsection{A public state need not reveal the executed labels}\label{sec:ex-hidden}
+
+The game $G_3$ has two opponents and states $\st g$ and $\st s_0,\st s_1,\st s_2$. At $\st g$ each opponent either stops or continues with a label $J\in\Z_3$, and the tester stops or continues. If the tester stops it receives $0$. If the tester continues and some opponent stops, it receives $2$. If everybody continues, with labels $J_1,J_2$, play moves to $\st s_d$ with $d=J_2-J_1\bmod3$. At $\st s_d$ the opponents choose Stop or Continue, the tester chooses Stop or Continue, and every outcome terminates, with the following payments to the tester:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Opponents' actions at $\st s_d$ & Tester stops & Tester continues \\
+\midrule
+Both continue & $1$ & $0$ \\
+Both stop & $-1$ & $1$ \\
+Exactly one stops & $2$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+We consider three versions of the observation made after everybody continues at $\st g$: with \emph{hidden labels} it records only $d$; with \emph{public labels} it records $(J_1,J_2)$; with \emph{erasure} $\alpha\in[0,1]$ it records $(J_1,J_2)$ with probability $\alpha$, independently of everything else, and otherwise records that the labels were erased, together with $d$. All other actions are recorded.
+
+With hidden labels Assumption~\ref{ass:product} may fail, so we use a class that does not refer to it. A \emph{tape policy} gives opponent $j$ a private tape $\omega_j$, with $\omega_1,\omega_2$ and the tester's randomization independent, and lets $j$'s action at each stage be a Borel function of $\omega_j$ and the public record. The \emph{tape cap} $w^{\mathrm{tape}}_{\st g}$ is the infimum over tape policies of the tester's best-response payoff from $\st g$. With public labels, tape policies are lawful by Lemma~\ref{lem:tapes}, public-row policies are tape policies, and the tape cap is the cap $w_{\st g}$ of Definition~\ref{def:cap}.
+
+\begin{proposition}\label{prop:hidden}
+In $G_3$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt,topsep=3pt]
+\item with hidden labels, $w^{\mathrm{tape}}_{\st g}=\frac13$, attained by the \emph{label policy}: both opponents continue at $\st g$ with independent uniform labels, and at $\st s_d$ both stop if $J_1=0$ and both continue otherwise; this policy is not lawful;
+\item with public labels, $w_{\st g}=1$, attained by the stationary product policy in which both opponents always continue;
+\item with erasure $\alpha$, $w^{\mathrm{tape}}_{\st g}=\alpha+\frac{1-\alpha}3$, attained by the tape policy that continues at $\st g$ with uniform labels, continues at $\st s_d$ after a reveal and uses the label policy after an erasure; and every public-row policy, whose rows may depend on the report, leaves the tester at least $1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{A lower bound at $\st s_d$.} Given the tester's information at $\st s_d$, let $y$ be the conditional probability that both opponents stop and $z$ that exactly one stops. Stopping gives $Q=(1-y-z)-y+2z=1-2y+z$ and continuing gives $W=y+2z$, so the better of the two gives at least $(Q+2W)/3=(1+5z)/3\ge\frac13$. If the opponents' actions at $\st s_d$ are independent given the tester's information, with stop probabilities $a_1,a_2$, write $y=a_1a_2$ and $s=a_1+a_2$, so $z=s-2y$, $Q=1+s-4y$ and $W=2s-3y$. If $s\ge4y$ then $Q\ge1$. Otherwise, since $s\ge2\sqrt y$, we have $2\sqrt y<4y$, so $t=\sqrt y\in(\frac12,1]$ and $W\ge4t-3t^2\ge1$, because $4t-3t^2-1=(3t-1)(1-t)\ge0$. So the better response gives at least $1$.
+
+(i) The tester who continues at $\st g$ obtains $2$ if an opponent stops and otherwise, by the lower bound, at least $\frac13$; so $w^{\mathrm{tape}}_{\st g}\ge\frac13$. Under the label policy, opponent $1$ knows $J_1$ and opponent $2$ computes $J_1=J_2-d$, so both act on the same bit. For each $d$ the three label pairs with $J_2-J_1=d$ are equally likely, so the tester's conditional law of $J_1$ at $\st s_d$ is uniform: $y=\frac13$ and $z=0$. Stopping and continuing both give $\frac13$, and stopping at $\st g$ gives $0$; the tester's best response gives $\frac13$. The policy is not lawful: given the public record at $\st s_d$ both opponents stop with probability $\frac13$ and exactly one with probability $0$, while independent stop probabilities $a_1,a_2$ with $a_1a_2=\frac13$ have $a_1+a_2-2a_1a_2\ge\frac2{\sqrt3}-\frac23>0$.
+
+(ii) By Lemma~\ref{lem:tapes}, at $\st s_d$ the opponents' actions are independent given the tester's information, so the tester who continues at $\st g$ obtains at least $\min(2,1)=1$. If both opponents always continue, the tester obtains $1$ by continuing at $\st g$ and stopping at $\st s_d$, and nothing more.
+
+(iii) After a reveal the public record records all executed actions, and the argument of Lemma~\ref{lem:tapes} shows that the opponents' tapes, hence their actions at $\st s_d$, are independent given the tester's information; after an erasure the general bound applies. The tester who continues at $\st g$ therefore obtains at least $\alpha\cdot1+(1-\alpha)\cdot\frac13$, or $2$ if an opponent stops at $\st g$. Under the stated policy the tester obtains at most $1$ after a reveal (both continue) and at most $\frac13$ after an erasure, since the erasure is independent of the labels and the conditional law of $J_1$ stays uniform; so it obtains at most $\alpha+\frac{1-\alpha}3$, and stopping at $\st g$ gives $0$. A public-row policy draws independently at $\st s_d$ given the public record, so the second bound gives at least $1$.
+\end{proof}
+
+In (i) the opponents began with independent randomness and used no shared seed; the public transition reveals the difference of their labels, which lets each infer the other's label from its own. Recording the executed labels removes the effect, as in (ii).
+
+\subsection{Two individual caps need not share a stationary punishment}\label{sec:ex-shared}
+
+The game $G_4$ has two players who may deviate, the testers $1$ and $2$, and one enforcer; it starts at the state $\st M$. At $\st M$ each tester chooses Stop, Plain or Probe and the enforcer Stop or Continue. At $\st G$ each tester chooses Stop or Continue and the enforcer Stop, $L_1$ or $L_2$. At $\st M$ and at $\st G$ the stage terminates if anybody stops; then a tester who stops receives $0$, and a tester who continues receives $1$. If nobody stops at $\st M$, play moves to $\st G$ if some tester probes and stays at $\st M$ if both play Plain. If nobody stops at $\st G$, the enforcer's control $L_i$ moves play to $\st H_i$. At $\st H_i$ all three choose Stop or Continue; every terminating outcome pays $1$ to tester $i$ and $0$ to the other tester, and if all continue play stays at $\st H_i$. The enforcer's payoffs play no role.
+
+A \emph{common profile} prescribes a policy to each of the three players, with independent randomization. The \emph{test of tester $i$} is the punishment problem in which tester $i$ is the tester and the other tester, following its prescribed policy, and the enforcer are the opponents; $w^{(i)}$ is its cap at $\st M$. A common profile \emph{punishes} tester $i$ if the opponents' part of it attains $w^{(i)}$.
+
+\begin{proposition}\label{prop:shared}
+In $G_4$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt,topsep=3pt]
+\item $w^{(1)}=w^{(2)}=0$; for each $i$, the profile in which the other tester plays Plain at $\st M$ and Continue elsewhere, and the enforcer continues at $\st M$ and at $\st H_1,\st H_2$ and plays $L_{3-i}$ at $\st G$, is a stationary product policy that punishes tester $i$;
+\item in every common profile in which the enforcer's row at $\st G$ is stationary, with probabilities $q$ of stopping and $\ell_1,\ell_2$ of routing, tester $i$ obtains at least $\ell_i+q$ by a deviation, and one of the testers obtains at least $\frac12$; with both testers prescribed Plain at $\st M$ and Continue elsewhere and the enforcer's row $(\frac12,\frac12,0)$ at $\st G$, each tester's best deviation gives exactly $\frac12$;
+\item the common profile in which both testers play Plain at $\st M$ and Continue elsewhere, the enforcer continues at $\st M$ and at $\st H_1,\st H_2$, and at $\st G$ plays $L_{3-i}$ when tester $i$ probed at $\st M$, punishes both testers.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) A tester who stops at once receives $0$, so $w^{(i)}\ge0$. Under the stated profile nobody else ever stops, so tester $i$ can receive a positive payoff only at $\st H_i$; but a probe leads to $\st G$ and then to $\st H_{3-i}$, where tester $i$ receives $0$, and Plain keeps play at $\st M$. So the tester obtains $0$.
+
+(ii) Tester $i$ probes at $\st M$, continues at $\st G$ and stops at $\st H_i$. If somebody else stops at $\st M$ it receives $1$; otherwise play reaches $\st G$. There it receives $1$ if the enforcer stops (probability $q$) or if anybody else stops, and $1$ at $\st H_i$ if the enforcer plays $L_i$; so its payoff is at least $\ell_i+q$. Since $\ell_1+\ell_2+q=1$, $\max_i(\ell_i+q)\ge(\ell_1+\ell_2+2q)/2=(1+q)/2\ge\frac12$. Under the fair profile nobody else ever stops; Plain forever and stopping give $0$, and after a probe, continuing at $\st G$ leads to $\st H_i$ or $\st H_{3-i}$ with probability $\frac12$ each, where the best is $1$ and $0$; so the best deviation gives $\frac12$.
+
+(iii) All controls are recorded, so the enforcer sees which tester probed. Under a deviation of tester $i$ the other tester plays Plain, so only tester $i$ can probe; nobody else ever stops; and a probe leads to $\st H_{3-i}$. As in (i), tester $i$ obtains $0=w^{(i)}$.
+\end{proof}
+
+Without a probe a continuing tester never obtains a positive payoff under the profile of (iii). Simultaneous probes by both testers do not occur under a deviation of one tester from the prescribed play. So even when all controls are public, one stationary policy need not punish two deviators whose individual caps are each attained by a stationary policy, while an adaptive common policy punishes both.
+
+\section{Relation to earlier work}\label{sec:lit}
+
+\paragraph{Recursive games.} \hyperlink{cite.everett1957}{Everett} (\hyperlink{cite.everett1957}{1957}) introduced recursive games and characterized their value as the unique vector in the closures of two cones of the one-step operator, with stationary $\varepsilon$-optimal strategies for both players; we use this characterization in the form stated by \hyperlink{cite.ls2016}{Li and Sorin} (\hyperlink{cite.ls2016}{2016}, Theorem~1.3) and \hyperlink{cite.hklmt2011}{Hansen et~al.} (\hyperlink{cite.hklmt2011}{2011}, full version, Theorem~5). \hyperlink{cite.ls2016}{Li and Sorin} (\hyperlink{cite.ls2016}{2016}, Theorem~2.1) prove that recursive games with finitely many states and compact action sets have a uniform value and stationary $\varepsilon$-optimal strategies, and \hyperlink{cite.hklmt2011}{Hansen et~al.} (\hyperlink{cite.hklmt2011}{2011}) compute Everett's value exactly by real quantifier elimination and give time bounds, which we do not inherit. Theorem~\ref{thm:cap} follows Everett's cone argument; the change is that the opponents choose a product of marginals, a set that is not convex, and the tester responds to the known row. For one opponent Theorem~\ref{thm:cap} reduces to Everett's characterization (Remark~\ref{rem:oneopp}); for several opponents the proof of Theorem~\ref{thm:closure} follows the induction on the number of states that \hyperlink{cite.hklmt2011}{Hansen et~al.} (\hyperlink{cite.hklmt2011}{2011}) describe for Everett's proof. \hyperlink{cite.bk1978}{Bewley and Kohlberg} (\hyperlink{cite.bk1978}{1978}) give necessary and sufficient conditions for stationary optimal strategies in finite two-person zero-sum stochastic games; with one opponent and finitely many controls our stationary problem is a special case of a recursive zero-sum game, and we claim nothing new for that special case. \hyperlink{cite.ftv1998}{Flesch et~al.} (\hyperlink{cite.ftv1998}{1998}) show how an optimal strategy in a limiting-average game can be simplified, and give an example with optimal strategies but no stationary optimal strategy.
+
+\paragraph{Attainment in concurrent reachability games.} For finite two-player concurrent reachability games, \hyperlink{cite.bbl2022}{Bordais et~al.} (\hyperlink{cite.bbl2022}{2022}) characterize by a double fixed point the states from which the reaching player has an optimal strategy, and give one positional strategy that is optimal from all of them and $\varepsilon$-optimal elsewhere (Theorem~28 of the full version); the sets are definable in first-order real arithmetic. \hyperlink{cite.kmst2024}{Kiefer et~al.} (\hyperlink{cite.kmst2024}{2024}, preprint, Theorem~9) give another proof and allow countably many actions for the reaching player. Our adaptive test has the same structure. Their reaching player corresponds to our opponents after a change of sign; their condition that an optimal local strategy not be \emph{risky} corresponds to our admissibility, their \emph{progress} condition to our peeling, and their outer iteration to our repeated deletion. So for one opponent, finitely many controls and payoffs of reachability type, the characterization of the states with an exact punishment and the sufficiency of one stationary policy are known. We have not examined whether signed terminal payoffs can be reduced to reachability; if they can, part (d) of Theorem~\ref{thm:attain} for one opponent would follow from their results. \hyperlink{cite.kmst2024}{Kiefer et~al.} (\hyperlink{cite.kmst2024}{2024}, preprint, Example~10) show that when the opponent of the reaching player has infinitely many actions, an optimal strategy may exist while no memoryless one does, because the optimal player must remember how much the opponent conceded, and that a step counter does not help. The four-state game of Section~\ref{sec:ex-compact} shows the same effect with a compact, polynomially parametrized control set.
+
+What we add to these results is the following: terminal payoffs of both signs with the payoff of Never in between, so that only negative levels require progress; several opponents who randomize independently, so that the minimum runs over a set of product rows that is not convex and tools of two-player zero-sum games such as the exchange of minimum and maximum do not apply; compact tester controls with the exact slack-to-leakage criterion of Theorem~\ref{thm:attain}(c) for stationary attainment and Corollary~\ref{cor:memory} on finite predictive memory; and the examples of Section~\ref{sec:examples}.
+
+\paragraph{Independent opponents.} The minimum over independently randomizing opponents goes back to the team max-min of \hyperlink{cite.vsk1997}{von Stengel and Koller} (\hyperlink{cite.vsk1997}{1997}) for one-shot games. \hyperlink{cite.brice2026}{Brice et~al.} (\hyperlink{cite.brice2026}{2026}) study a team whose members randomize privately in a concurrent reachability game against one opponent; the team commits first. They show that memoryless team strategies suffice for strict thresholds (their Theorem~1) and for almost-sure winning (their Theorem~5); the rank argument for almost-sure winning is the same device as our peeling of negative levels. They do not treat exact attainment of the value, signed payoffs or compact actions. In quitting games, which have one live state, the punishment value against independent opponents equals its infimum over stationary product rows, and its attainment is left open, in the Lean file \nolinkurl{UniformEquilibrium/Quitting/Stationary/MinMax.lean} of the notes of \hyperlink{cite.gershuni2026}{Gershuni} (\hyperlink{cite.gershuni2026}{2026}) (commit 22f6ed1, 22 September 2026). A proof draft in the same notes, \nolinkurl{math/notes/CODEX_NOETHER__QUIT_TIME_COMPACTIFICATION.md}, Section RM18 (commit 704d634, 8 October 2026), shows for quitting games that the punishment value is attained by a stationary product row whenever it lies strictly below the deviator's payoff from quitting alone, and gives a table in which the value equals that payoff, $-1$, and is attained by no opponent profile. The latest commit of the repository is e96de52, 29 November 2026. Theorems~\ref{thm:cap} and~\ref{thm:attain} treat the same object in games with several live states.
+
+\paragraph{Secret correlation.} Opponents who share private information can hold a player below the min-max of independent play; this is known for repeated games with imperfect monitoring (\hyperlink{cite.gt2007}{Gossner and Tomala}, \hyperlink{cite.gt2007}{2007}), where nonstationary strategies are needed (\hyperlink{cite.goldberg2007}{Goldberg}, \hyperlink{cite.goldberg2007}{2007}), and \hyperlink{cite.gh2010}{Gossner and H{\"o}rner} (\hyperlink{cite.gh2010}{2010}) characterize the monitoring structures under which the lowest equilibrium payoff equals the min-max, with conditional independence of signals as the key condition. The hidden-label game of Section~\ref{sec:ex-hidden} shows the same effect in a finite recursive game, and Lemma~\ref{lem:tapes} shows that recording the executed labels restores independence. For two players, \hyperlink{cite.ls2016}{Li and Sorin} (\hyperlink{cite.ls2016}{2016}) remark that their stationary strategies need no observation of actions; hidden labels matter here because there are several opponents.
+
+\paragraph{Shared punishments.} In a cyclic three-player quitting game every individual punishment value is $-1$, and against every committed shared plan some player secures at least $-\frac14$, so that a shared punishment fails all individual floors (\hyperlink{cite.gershuni2026}{Gershuni}, \hyperlink{cite.gershuni2026}{2026}, file \nolinkurl{UniformEquilibrium/Quitting/Classification/ThreePlayer/SharedPunishmentThreePlayer.lean}, commit 22f6ed1). In the game of Section~\ref{sec:ex-shared} the failure is confined to stationary plans: an adaptive common plan that reads the public probe punishes both deviators. We have not verified the proofs of the notes of E.~Gershuni.
+
+\paragraph{The series on quitting games.} Parts~3 and~4 of the series on quitting games (\hyperlink{cite.atashbar2026c}{Atashbar}, \hyperlink{cite.atashbar2026c}{2026a}, \hyperlink{cite.atashbar2026d}{2026b}) exhibit games in which the infimum of the regret is zero and is not attained; here the unattained object is the punishment level itself. The punishing states of Part~6 (\hyperlink{cite.atashbar2026f}{Atashbar}, \hyperlink{cite.atashbar2026f}{2026c}) and the private clocks of Part~7 (\hyperlink{cite.atashbar2026g}{Atashbar}, \hyperlink{cite.atashbar2026g}{2026d}) restrict prescribed play, whereas the memory restrictions studied here concern the punishers. No result of these papers is restated here. In a related game with hidden modes, \hyperlink{cite.atashbar2026e}{Atashbar} (\hyperlink{cite.atashbar2026e}{2026e}) shows that an exact punishment can exist and end with probability one and yet have infinite expected duration; nothing in this paper depends on that result.
+
+\section{The programs}\label{sec:code}
+
+The theorems rest on the written proofs. The programs check the numbers of the four examples of Section~\ref{sec:examples} in exact arithmetic. They are in the folder \texttt{code} of the repository named in Section~\ref{sec:how}, with their saved outputs; \texttt{code/README.md} gives the command of each program and the last line it prints.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \texttt{check\_example\_caps.js} (JavaScript, exact fractions and exact polynomials) has three groups of checks, with the data written in the program; the option \texttt{-{}-fixtures} prints the data, which are also in \texttt{fixtures.json}. For $G_1$ (19 checks) the vector $w=(-\frac12,-1)$ is an \emph{input}, not computed. The program checks that at this vector Stop forces stop probability $0$ at both states; that the vector $(-\frac12,-\frac34)$ with stop probabilities $(0,\frac18)$ satisfies every one-step comparison, Stop being an equality; that the comparison of Continue at $\st B$ equals $-\frac{25}{32}$; that Continue at $\st B$ is tight and stays at $\st B$; that Fast and Slow at $\st A$ are strict and leak to $\st B$; and the peeling ($\st B$ cannot be peeled, $\st A$ can). It checks the comparisons at $\st A$ only as inequalities; the values $-\frac34$ and $-\frac58$ are computed by the Python program. The data contain a third state, not in the paper, which stops for $-\frac12$ or continues to $\st A$; it serves to test the order of peeling within the level $-\frac12$. For $G_3$ (16 checks) it checks that for each $d$ the three label pairs leave $J_1$ uniform and let both opponents infer it, the polynomial identity $Q+2W=1+5z$, that the correlated row with both-stop probability $\frac13$ gives $Q=W=\frac13$, the product formulas $Q=1+s-4y$ and $W=2s-3y$, the identities $(a_1+a_2)^2-4a_1a_2=(a_1-a_2)^2$ and $4t-3t^2-1=(1-t)(3t-1)$, and the values $\alpha+\frac{1-\alpha}3$ at $\alpha=0,\frac14,\frac12,1$. For $G_2$ (8 checks) it checks that the transition probabilities sum to $1$, that the stop probability $x/4$ gives $-1+\frac x2$ at $\st B$, that the one-step value at $\st A$ is $-x^2$ with leakage $x$, the adaptive bound $-x^2/2$, that $x\delta-x^2=\delta^2/4$ at $x=\delta/2$, that a stop probability $q$ at $\st B$ gives $-1+2q$, and that at $\st B$ Stop exceeds Continue by $2q^2$. The program prints the numbers of checks; the other fields of its output line, such as \texttt{"BInfimum":"-1 (unattained)"}, are text written into the program and are not computed.
+\item \texttt{check\_shared\_punishment.js} (JavaScript, exact integers) checks for $G_4$, as identities between coefficient vectors, that the lower bounds $\ell_1+q$ and $\ell_2+q$ sum to $1+q$ when $\ell_1+\ell_2+q=1$, and evaluates them at fair routing (both $\frac12$) and at one-sided routing ($0$ for the tester routed away). It checks only these lower bounds, not that the best deviation at fair routing gives exactly $\frac12$.
+\item \texttt{check\_examples\_independently.py} (Python, exact fractions) is written separately from the two programs above. It rebuilds the four games from the text and, against each stationary opposing policy considered, computes the tester's best response exactly, by enumerating the tester's pure stationary policies, solving the linear equations of each with Never paying $0$, and checking that no one-step deviation improves. It finds: in $G_1$, the value $-1+2q$ at $\st B$ for every $q>0$ on a grid of 64ths and $0$ at $q=0$; the values $(-\frac12,-\frac34)$ and the comparisons $-\frac12,-\frac34,-\frac58$ at $q=\frac18$; that every stop probability $p>0$ at $\st A$ on the grid raises the tester's payoff; and that the adaptive test, run with rows on the grid, keeps $\st A$ and removes $\st B$. In $G_2$: the caps $1$ and $0$ at $\st C$ and $\st D$, the bound $-x^2/2$, slack $x^2$ and leakage $x$ on a grid of 120ths, and that every stationary pair of rows on the grid with a positive stop probability at $\st B$ leaves the tester a positive payoff at $\st A$. In $G_3$: the posterior by enumeration of the nine label pairs, the payoff $\frac13$ of both responses, the bound $\max(Q,W)\ge\frac{1+5z}3$ on a grid of joint laws, $\max(Q,W)\ge1$ for independent rows on a grid of 60ths, and the erasure values. In $G_4$: individual caps $0$, the exact payoff $\ell_i+q$ of the best deviation for every stationary routing on a grid of 24ths, and $\frac12$ at fair routing.
+\item \texttt{check\_examples\_closed\_forms.py} (Python, exact fractions) uses a third method: it takes the closed forms of Section~\ref{sec:examples}, checks them as fixed points of the one-step optimality equations against stationary rows, and checks the other identities at points and on grids. In $G_1$: the value $-1+2q$ at $\st B$ for $q$ in hundredths; for $q=\frac18$, the values $(-\frac12,-\frac34)$, the comparisons $-\frac12,-\frac34,-\frac58$ at $\st A$ and $-\frac{25}{32}$ at $\st B$; at $w=(-\frac12,-1)$ with the row $p=0$, the slacks $\frac12$ of Fast and $\frac14$ of Slow, and the ratio $c=\frac12$, computed with the leakages $1$ and $\frac12$ written into the program; and that every $p>0$ in hundredths lets Stop gain. In $G_2$: the transition row, the bound $-x^2/2$ and $L^x_{\st A}(w)=-x^2$, as polynomial identities checked at eight points; $\delta=2q$ and $\delta^2/4>0$ for $q$ in hundredths; and $\delta=1$ at $q=0$, where the value $0$ of continuing forever is checked as a fixed point. In $G_3$: the payoff $\frac13$ of both responses for each $d$, the bound $\max(Q,W)\ge\frac{1+5z}3\ge\frac13$ on a grid of joint laws (60ths), $\max(Q,W)\ge1$ for independent rows (80ths), the inequality $\frac2{\sqrt3}>\frac23$ by comparing squares, and the erasure values. In $G_4$: the individual caps $0$, the payoff $\ell_i+q$ of the best pure stationary deviation on a grid of 48ths, and $\frac12$ at fair routing.
+\end{itemize}
+
+The JavaScript programs take the caps as inputs and check identities and inequalities at given vectors; \texttt{check\_examples\_independently.py} recomputes the example values from the rules of the games, and \texttt{check\_examples\_closed\_forms.py} checks the closed forms of the text. Of the inequality $a_1+a_2-2a_1a_2\ge\frac2{\sqrt3}-\frac23$ of Proposition~\ref{prop:hidden}(i) the programs check the identity $(a_1+a_2)^2-4a_1a_2=(a_1-a_2)^2$ and the sign of the right-hand side, not the inequality itself. The programs do not prove Theorems~\ref{thm:cap} and~\ref{thm:attain}, Corollary~\ref{cor:memory} or Proposition~\ref{prop:decide}, and no program implements the decision procedure of Proposition~\ref{prop:decide}. In the examples they treat stationary opposing policies only and finite grids of parameters: the facts about all lawful or all tape policies (that $-1$ is not attained at $\st B$, the caps $\frac13$ and $\alpha+\frac{1-\alpha}3$ of $G_3$, the attainment by the adaptive policies of $G_2$ and $G_4$) rest on the proofs of Section~\ref{sec:examples}.
+
+\section{What is not claimed}\label{sec:limits}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item The cap, and with it Theorems~\ref{thm:cap} and~\ref{thm:attain}, Corollary~\ref{cor:memory} and Proposition~\ref{prop:decide}, rest on Assumption~\ref{ass:product}: the opponents' current actions are independent given what the tester knows, with one row map for all tester policies. Theorem~\ref{thm:closure} and Lemma~\ref{lem:upper} do not use it. The results do not cover hidden opposing labels, correlated private signals, or hidden tester controls that interact with hidden labels (Remark~\ref{rem:fail}); the hidden-label game of Section~\ref{sec:ex-hidden} lies outside the assumption by design, and its caps are tape caps.
+\item Part (b) of Theorem~\ref{thm:attain} uses the recorded tester control of Assumption~\ref{ass:record}. Without it we show necessity of the adaptive test and the stationary results, but not adaptive attainment on all of $X_*$ when controls are compact.
+\item The adaptive policy of Theorem~\ref{thm:attain}(b) uses infinitely many precisions, and we do not bound its memory. Corollary~\ref{cor:memory} concerns the finite architectures of Definition~\ref{def:fpi}, whose register posteriors are products from every product prior; other finite architectures are not covered.
+\item Proposition~\ref{prop:decide} is a decidability statement: it gives no algorithm beyond quantifier elimination, no running time and no bound on degrees, and it does not assert rational rows. No decision procedure is implemented.
+\item The cap concerns one deviator at a time and the deviator's payoff only. We do not treat equilibria of the multiplayer game, or whether the opponents want to carry out a punishment. For several possible deviators we give only the example of Section~\ref{sec:ex-shared}.
+\item The state space is finite, payments occur only at termination, the payoff of Never is one number, and the opponents' action sets are finite.
+\item For one opponent, finitely many controls and payoffs of reachability type, the characterization of the states with an exact punishment and the sufficiency of one stationary policy are known (\hyperlink{cite.bbl2022}{Bordais et~al.}, \hyperlink{cite.bbl2022}{2022}; \hyperlink{cite.kmst2024}{Kiefer et~al.}, \hyperlink{cite.kmst2024}{2024}). We have not examined whether signed terminal payoffs reduce to reachability, and we claim no priority for the case of one opponent and finitely many controls. For one opponent Theorem~\ref{thm:cap} is Everett's characterization.
+\item Theorem~\ref{thm:closure} is proved here; we follow the induction that \hyperlink{cite.hklmt2011}{Hansen et~al.} (\hyperlink{cite.hklmt2011}{2011}) describe for Everett's proof, and we have not consulted Everett's original text. The proofs quote standard results: the Ionescu-Tulcea theorem, the measurable maximum theorem, Berge's theorem and effective quantifier elimination.
+\item The programs check the four examples for stationary opposing policies, on finite grids, with the caps of the JavaScript programs given as inputs; they prove none of the theorems.
+\item The results have not yet been peer reviewed.
+\end{itemize}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Theorems~\ref{thm:cap} and~\ref{thm:attain}, Corollary~\ref{cor:memory}, Theorem~\ref{thm:closure}, Proposition~\ref{prop:decide} and Propositions~\ref{prop:two} to~\ref{prop:shared} are proved in the text: Theorem~\ref{thm:cap} and Theorem~\ref{thm:closure} in Section~\ref{sec:cap}, Theorem~\ref{thm:attain} and Proposition~\ref{prop:decide} in Section~\ref{sec:tests}, Corollary~\ref{cor:memory} in Section~\ref{sec:memory}, and the propositions on the examples in Section~\ref{sec:examples}. The proofs contain no computer-assisted step. The proof of Theorem~\ref{thm:closure} follows the induction that \hyperlink{cite.hklmt2011}{Hansen et~al.} (\hyperlink{cite.hklmt2011}{2011}) describe for Everett's theorem; for one opponent the theorem is Everett's. The proofs use standard results of measure theory and real algebraic geometry, which are quoted. The numbers of the four examples are also checked in exact arithmetic by programs, for stationary opposing policies and on finite grids; Section~\ref{sec:code} states what each program checks and what it takes as input. Quoted and not proved here: the results of the works discussed in Section~\ref{sec:lit}, among them the statements of the notes of E.~Gershuni, whose proofs we have not verified. There is no conjecture.
+
+\textbf{Limits:} The limits are listed in Section~\ref{sec:limits}. In short: the results rest on the assumption of public product rows, and adaptive attainment also on a recorded tester control; the adaptive policy has unbounded memory and only one finite architecture is excluded; the computability statement is a decidability statement; one deviator is treated at a time; for one opponent and finitely many controls the finite test is close to known results on concurrent reachability games, and we have not examined whether signed terminal payoffs reduce to reachability; and the programs check the examples only.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are written in JavaScript and Python and are at \url{https://github.com/tatashbar/punishments-memory-controlled-stochastic-games}, in the folder \texttt{code}, with the data file \texttt{fixtures.json}. The file \texttt{code/README.md} gives the command of each program, the statement that it supports and the last line that it prints. The saved output of each program is in the folder \texttt{code/outputs}. Section~\ref{sec:code} describes what each program checks.\par}
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{ab2006}
+C.~D. Aliprantis and K.~C. Border.
+\newblock \emph{Infinite Dimensional Analysis: A Hitchhiker's Guide}.
+\newblock Springer, Berlin, third edition, 2006.
+
+\bibitem{atashbar2026c}
+T. Atashbar.
+\newblock Game 201/2: Exact nonexistence and the unattained zero-regret infimum.
+\newblock Part~3 of the series on quitting games, 2026a.
+\newblock \url{https://github.com/tatashbar/quitting-game-201-2-exact-nonexistence}.
+\newblock \doi{10.5281/zenodo.25059070}.
+
+\bibitem{atashbar2026d}
+T. Atashbar.
+\newblock Robust nonattainment of {Nash} equilibrium in a four-player quitting game.
+\newblock Part~4 of the series on quitting games, 2026b.
+\newblock \url{https://github.com/tatashbar/quitting-game-robust-nonattainment}.
+\newblock \doi{10.5281/zenodo.25067942}.
+
+\bibitem{atashbar2026f}
+T. Atashbar.
+\newblock Public-state complexity of targeted equilibria in quitting games.
+\newblock Part~6 of the series on quitting games, 2026c.
+\newblock \url{https://github.com/tatashbar/quitting-games-public-state-complexity}.
+\newblock \doi{10.5281/zenodo.25077892}.
+
+\bibitem{atashbar2026g}
+T. Atashbar.
+\newblock Private memory tradeoffs in quitting games.
+\newblock Part~7 of the series on quitting games, 2026d.
+\newblock \url{https://github.com/tatashbar/quitting-games-private-memory}.
+\newblock \doi{10.5281/zenodo.25078036}.
+
+\bibitem{atashbar2026e}
+T. Atashbar.
+\newblock When exact punishment takes infinite expected time.
+\newblock 2026e.
+\newblock \doi{10.5281/zenodo.25101389}.
+
+\bibitem{bpr2006}
+S. Basu, R. Pollack, and M.-F. Roy.
+\newblock \emph{Algorithms in Real Algebraic Geometry}, volume~10 of \emph{Algorithms and Computation in Mathematics}.
+\newblock Springer, Berlin, second edition, 2006.
+
+\bibitem{bk1978}
+T. Bewley and E. Kohlberg.
+\newblock On stochastic games with stationary optimal strategies.
+\newblock \emph{Mathematics of Operations Research}, 3\penalty0 (2):\penalty0 104--125, 1978.
+\newblock \doi{10.1287/moor.3.2.104}.
+
+\bibitem{bbl2022}
+B. Bordais, P. Bouyer, and S. Le~Roux.
+\newblock Optimal strategies in concurrent reachability games.
+\newblock In \emph{30th EACSL Annual Conference on Computer Science Logic (CSL 2022)},
+  volume 216 of \emph{LIPIcs}, pages 7:1--7:17, 2022. Full version: arXiv:2110.14724.
+\newblock \doi{10.4230/LIPIcs.CSL.2022.7}.
+
+\bibitem{brice2026}
+L. Brice, T.~A. Henzinger, A. Montaseri, A. Shafiee, and K.~S. Thejaswini.
+\newblock Randomise alone, reach as a team.
+\newblock Preprint, arXiv:2603.07094, version 2, May 2026.
+
+\bibitem{everett1957}
+H. Everett.
+\newblock Recursive games.
+\newblock In M. Dresher, A.~W. Tucker, and P. Wolfe, editors, \emph{Contributions to the
+  Theory of Games, Volume III}, volume~39 of \emph{Annals of Mathematics Studies},
+  pages 47--78. Princeton University Press, Princeton, 1957.
+\newblock \doi{10.1515/9781400882151-004}.
+
+\bibitem{ftv1998}
+J. Flesch, F. Thuijsman, and O.~J. Vrieze.
+\newblock Simplifying optimal strategies in stochastic games.
+\newblock \emph{SIAM Journal on Control and Optimization}, 36\penalty0 (4):\penalty0 1331--1347, 1998.
+\newblock \doi{10.1137/S0363012996311940}.
+
+\bibitem{gershuni2026}
+E. Gershuni.
+\newblock Notes and Lean files in the GitHub repository elazarg/UniformEquilibrium, files
+  \nolinkurl{UniformEquilibrium/Quitting/Stationary/MinMax.lean} and
+  \nolinkurl{UniformEquilibrium/Quitting/Classification/ThreePlayer/SharedPunishmentThreePlayer.lean},
+  commit 22f6ed1 of 22 September 2026, and file
+  \nolinkurl{math/notes/CODEX_NOETHER__QUIT_TIME_COMPACTIFICATION.md}, commit 704d634 of 8 October 2026, 2026.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{goldberg2007}
+Y. Goldberg.
+\newblock Secret correlation in repeated games with imperfect monitoring: The need for
+  nonstationary strategies.
+\newblock \emph{Mathematics of Operations Research}, 32\penalty0 (2):\penalty0 425--435, 2007.
+\newblock \doi{10.1287/moor.1060.0249}.
+
+\bibitem{gh2010}
+O. Gossner and J. H{\"o}rner.
+\newblock When is the lowest equilibrium payoff in a repeated game equal to the minmax payoff?
+\newblock \emph{Journal of Economic Theory}, 145\penalty0 (1):\penalty0 63--84, 2010.
+\newblock \doi{10.1016/j.jet.2009.07.002}.
+
+\bibitem{gt2007}
+O. Gossner and T. Tomala.
+\newblock Secret correlation in repeated games with imperfect monitoring.
+\newblock \emph{Mathematics of Operations Research}, 32\penalty0 (2):\penalty0 413--424, 2007.
+\newblock \doi{10.1287/moor.1060.0248}.
+
+\bibitem{hklmt2011}
+K.~A. Hansen, M. Kouck{\'y}, N. Lauritzen, P.~B. Miltersen, and E.~P. Tsigaridas.
+\newblock Exact algorithms for solving stochastic games.
+\newblock In \emph{Proceedings of the 43rd Annual ACM Symposium on Theory of Computing (STOC 2011)},
+  pages 205--214, 2011. Full version: arXiv:1202.3898.
+\newblock \doi{10.1145/1993636.1993665}.
+
+\bibitem{kmst2024}
+S. Kiefer, R. Mayr, M. Shirmohammadi, and P. Totzke.
+\newblock Memoryless strategies in stochastic reachability games.
+\newblock In \emph{Taming the Infinities of Concurrency}, Lecture Notes in Computer Science,
+  pages 225--242. Springer, 2024. Preprint: arXiv:2401.13390.
+\newblock \doi{10.1007/978-3-031-56222-8_13}.
+
+\bibitem{ls2016}
+X. Li and S. Sorin.
+\newblock Uniform value for recursive games with compact action sets.
+\newblock \emph{Operations Research Letters}, 44\penalty0 (5):\penalty0 575--577, 2016.
+\newblock \doi{10.1016/j.orl.2016.06.005}.
+
+\bibitem{vsk1997}
+B. von Stengel and D. Koller.
+\newblock Team-maxmin equilibria.
+\newblock \emph{Games and Economic Behavior}, 21\penalty0 (1--2):\penalty0 309--321, 1997.
+\newblock \doi{10.1006/game.1997.0527}.
+
+\end{thebibliography}
+
+\end{document}

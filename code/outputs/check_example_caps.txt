@@ -1,0 +1,2 @@
+$ node check_example_caps.js
+{"exactChecks":{"finite":19,"hidden":16,"compact":8},"finite":{"w":["-1/2","-1","-1/2"],"attained":["A","S"],"orderedPeel":["A","S"],"trap":["B"]},"hidden":{"fullReveal":"1","erasureAffine":["1/3","2/3"],"stationary":"1"},"compact":{"adaptiveA":"0","BInfimum":"-1 (unattained)","noStationaryA":true,"slackCoeffs":["0","0","1"],"leakCoeffs":["0","1"]}}

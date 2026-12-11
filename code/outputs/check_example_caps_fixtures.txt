@@ -1,0 +1,202 @@
+$ node check_example_caps.js --fixtures
+{
+  "finite": {
+    "never": "0",
+    "states": [
+      "A",
+      "B",
+      "S"
+    ],
+    "requested": [
+      "A"
+    ],
+    "attained": [
+      "A",
+      "S"
+    ],
+    "w": [
+      "-1/2",
+      "-1",
+      "-1/2"
+    ],
+    "stationaryUpper": [
+      "-1/2",
+      "-3/4",
+      "-1/2"
+    ],
+    "opponentStop": [
+      "0",
+      "1/8",
+      "0"
+    ],
+    "rows": {
+      "A": {
+        "Stop": {
+          "r": "-1/2",
+          "P": [
+            "0",
+            "0",
+            "0"
+          ],
+          "join": "0"
+        },
+        "Fast": {
+          "r": "0",
+          "P": [
+            "0",
+            "1",
+            "0"
+          ],
+          "join": "0"
+        },
+        "Slow": {
+          "r": "0",
+          "P": [
+            "1/2",
+            "1/2",
+            "0"
+          ],
+          "join": "0"
+        }
+      },
+      "B": {
+        "Stop": {
+          "r": "-1",
+          "P": [
+            "0",
+            "0",
+            "0"
+          ],
+          "join": "1"
+        },
+        "Continue": {
+          "r": "0",
+          "P": [
+            "0",
+            "1",
+            "0"
+          ],
+          "join": "-1"
+        }
+      },
+      "S": {
+        "Stop": {
+          "r": "-1/2",
+          "P": [
+            "0",
+            "0",
+            "0"
+          ],
+          "join": "0"
+        },
+        "Continue": {
+          "r": "0",
+          "P": [
+            "1",
+            "0",
+            "0"
+          ],
+          "join": "0"
+        }
+      }
+    }
+  },
+  "hidden": {
+    "never": "0",
+    "inlet": "g",
+    "phase": [
+      "s0",
+      "s1",
+      "s2"
+    ],
+    "sink": "t",
+    "inletLabels": [
+      0,
+      1,
+      2
+    ],
+    "inletMap": "s_(Jk-Jj mod 3)",
+    "inletTesterStop": "0",
+    "inletOppStop": "2",
+    "phaseCategories": [
+      "none",
+      "both",
+      "exactly_one"
+    ],
+    "phaseQ": [
+      "1",
+      "-1",
+      "2"
+    ],
+    "phaseW": [
+      "0",
+      "1",
+      "2"
+    ],
+    "sinkValue": "0",
+    "hiddenBothStop": "1/3",
+    "revealedCap": "1",
+    "adaptiveErasureCap": [
+      "1/3",
+      "2/3"
+    ],
+    "stationaryCap": "1",
+    "alphaExamples": [
+      "0",
+      "1/4",
+      "1/2",
+      "1"
+    ]
+  },
+  "compact": {
+    "never": "0",
+    "states": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "controlInterval": [
+      "0",
+      "1"
+    ],
+    "P": {
+      "B": [
+        "0",
+        "1"
+      ],
+      "C": [
+        "0",
+        "1",
+        "-1"
+      ],
+      "D": [
+        "1",
+        "-2",
+        "1"
+      ]
+    },
+    "A": {
+      "testerSolo": "0",
+      "opponentStopOrJoin": "1"
+    },
+    "B": {
+      "testerSolo": "-1",
+      "opposingSolo": "-1",
+      "join": "1"
+    },
+    "C": "1",
+    "D": "0",
+    "w": [
+      "0",
+      "-1",
+      "1",
+      "0"
+    ],
+    "adaptiveBQ": [
+      "0",
+      "1/4"
+    ],
+    "tightControl": "0"
+  }
+}

@@ -1,0 +1,19 @@
+$ python3 check_examples_independently.py
+Example 1: two states A, B (strict slack funds leakage to an unattained state)
+  B: best response against stationary q is -1+2q for q in (0,1] (grid of 64ths), 0 at q=0; infimum -1 not attained by a stationary q
+  q=1/8 at B, opponent continues at A: values (A,B) = -1/2 -3/4 ; comparisons at A (Stop, Fast, Slow): -1/2 -3/4 -5/8
+  cap at A is -1/2, attained with p=0 at A; every p>0 on the grid gives more than -1/2
+  adaptive test (rows on the grid; Stop tightness forces row 0): retained ['A'] ; B deleted (tight Continue stays in level {-1})
+  at A, Fast and Slow are strict (L = -1, -3/4) and leak to B with probability 1, 1/2; a zero-leakage rule would wrongly delete A
+Example 2: four-state polynomial game (A, B, C, D)
+  caps: C = 1, D = 0 for every stationary opponent row (grid); B = -1 (Example 1)
+  B,C,D probabilities x, x-x^2, (1-x)^2 checked on [0,1] (120ths); with q(x)=x/4 at B the Continue-x bound is -x^2/2 <= 0; slack x^2 and leakage x
+  every stationary pair (p at A, q>0 at B) on the grid gives the tester > 0 at A: Stop pays p, Continue x = delta/2 gives delta^2/4 when p = 0
+Example 3: hidden labels (g, s_d, t)
+  each d: tester posterior on J1 uniform; P(both stop) = 1/3, P(exactly one) = 0; Stop and Continue both give 1/3
+  every joint law (y,z) on a grid of 40ths: Q = 1-2y+z, W = y+2z, max >= (1+5z)/3 >= 1/3
+  product rows (a,b) on a grid of 60ths: max(Q,W) >= 1, minimum 1 at a = b = 0; cap with public labels = 1
+  erasure: alpha + (1-alpha)/3 = 1/3, 1/2, 2/3, 1 at alpha = 0, 1/4, 1/2, 1
+Example 4: two testers and one enforcer (S, G, H1, H2)
+  each individual cap 0 (route to the other H); common stationary (l1,l2,q) on a grid of 24ths: tester i gets exactly l_i + q, max >= 1/2, fair routing gives 1/2 to each
+PASS: 26748 exact checks

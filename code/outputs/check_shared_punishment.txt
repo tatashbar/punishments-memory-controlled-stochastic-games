@@ -1,0 +1,2 @@
+$ node check_shared_punishment.js
+Shared-routing coefficient identities and exact witnesses passed.
